@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La case manquante</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f5;--card:#fff;--ink:#121a35;--mute:#576083;--line:#d3d8e6;--blue:#2d46d6;--on-blue:#fff;--soft:#e4e8fb;--mark:#ffd43b;--on-mark:#2b2200;--ok:#0b7a53;--ok-bg:#e0f4ec;--ko:#bd2f2a;--ko-bg:#fbe9e7;--r:14px;
+--disp:'Bricolage Grotesque','Avenir Next',system-ui,sans-serif;--body:'Instrument Sans',system-ui,-apple-system,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1224;--card:#171d35;--ink:#e9ecf8;--mute:#9aa3c7;--line:#2c3458;--blue:#7f93ff;--on-blue:#0c1130;--soft:#222a52;--mark:#ffd43b;--on-mark:#2b2200;--ok:#4fd3a2;--ok-bg:#123a30;--ko:#ff8a80;--ko-bg:#43201f;color-scheme:dark}}
+:root[data-theme="light"]{--bg:#eef0f5;--card:#fff;--ink:#121a35;--mute:#576083;--line:#d3d8e6;--blue:#2d46d6;--on-blue:#fff;--soft:#e4e8fb;--ok:#0b7a53;--ok-bg:#e0f4ec;--ko:#bd2f2a;--ko-bg:#fbe9e7;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0e1224;--card:#171d35;--ink:#e9ecf8;--mute:#9aa3c7;--line:#2c3458;--blue:#7f93ff;--on-blue:#0c1130;--soft:#222a52;--ok:#4fd3a2;--ok-bg:#123a30;--ko:#ff8a80;--ko-bg:#43201f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+a{color:var(--blue)}
+h1,h2,h3{font-family:var(--disp);line-height:1.12;margin:0 0 .5em;letter-spacing:-.015em}
+h1{font-size:clamp(2rem,5.5vw,3.5rem);font-weight:800}
+h2{font-size:1.6rem;font-weight:700;margin-top:1.8em}
+h3{font-size:1.12rem;font-weight:700}
+p{margin:0 0 .9em;max-width:70ch}
+.mute{color:var(--mute)}.small{font-size:.86rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(18px,calc((100% - 1080px)/2));border-bottom:1px solid var(--line);background:var(--card)}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.1rem var(--disp);color:var(--ink);text-decoration:none}
+.mark{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--mark);color:var(--on-mark);font-weight:800}
+nav{display:flex;gap:4px}
+nav a{padding:7px 13px;border-radius:99px;text-decoration:none;color:var(--ink);font-weight:500}
+nav a[aria-current]{background:var(--soft);color:var(--blue)}
+body.exam nav{display:none}
+main{max-width:1116px;margin:0 auto;padding:30px 18px 80px}
+button,.btn{font:600 .95rem var(--body);border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--blue)}
+.primary{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.danger{color:var(--ko)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+a.card{text-decoration:none;color:inherit;display:block}
+a.card:hover{border-color:var(--blue)}
+a.card h3{margin-bottom:4px}a.card p{margin:0}
+/* accueil */
+.hero{display:grid;gap:22px;margin:8px 0 32px}
+.hero h1{margin:0;max-width:16ch}
+.hero .tiles{justify-content:flex-start;margin:0}
+.hero input.tile{width:84px;text-align:center;background:var(--mark);color:var(--on-mark);border-color:var(--mark)}
+.hero input.tile.won{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.door{border-radius:20px;padding:32px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;border:2px solid var(--blue)}
+.door b{font:800 clamp(2.4rem,7vw,4.2rem)/1 var(--disp);margin-bottom:10px}
+.door.play{background:var(--blue);color:var(--on-blue)}
+.door.learn{background:var(--card);color:var(--ink)}
+.door:hover{transform:translateY(-2px)}
+/* stimuli */
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}
+.tile{display:grid;place-items:center;min-width:62px;height:66px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font:700 1.6rem var(--disp);font-variant-numeric:tabular-nums}
+.tile.q,.cell.q,.op.q{background:var(--mark);border-color:var(--mark);color:var(--on-mark)}
+.ngrid{display:grid;grid-template-columns:repeat(3,minmax(66px,88px));gap:8px;justify-content:center;margin:16px 0}
+.fig{width:100%;height:100%;display:block;color:var(--ink);--card:var(--card)}
+.cell{width:92px;height:92px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);display:grid;place-items:center;padding:4px;overflow:hidden}
+.cell.q{font:800 2.2rem var(--disp)}
+.figrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:18px 0}
+.figrow.solo .cell{width:130px;height:130px;border-color:var(--blue)}
+.analogy i{color:var(--mute);font-style:normal;font-size:.85rem}
+.matrix{display:grid;grid-template-columns:repeat(3,92px);gap:8px;justify-content:center;margin:16px 0}
+.latin{display:grid;gap:5px;justify-content:center;margin:16px 0}
+.latin.n4{grid-template-columns:repeat(4,62px)}.latin.n5{grid-template-columns:repeat(5,54px)}
+.latin .cell{width:auto;height:auto;aspect-ratio:1;padding:7px}
+.switch{display:grid;justify-items:center;gap:8px;margin:14px 0}
+.oprow{display:flex;gap:6px}.cell.sm{width:56px;height:56px}
+.op{border:1.5px solid var(--ink);border-radius:8px;padding:5px 22px;font:700 1.25rem var(--disp);letter-spacing:.15em}
+.dominos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}
+.domino{width:54px;height:108px;color:var(--ink);background:var(--card);border-radius:9px}
+.domino.q{background:var(--mark);color:var(--on-mark)}
+.dq{font:800 26px var(--disp);fill:currentColor}
+.codes{display:grid;gap:8px;justify-content:center;margin:18px 0}
+.codes div{display:grid;grid-template-columns:minmax(90px,auto) 70px minmax(90px,auto);gap:10px;align-items:center;text-align:center}
+.codes b{font:700 1.35rem var(--disp);letter-spacing:.08em}.codes span{color:var(--mute);font-size:.85rem}
+.qm{background:var(--mark);color:var(--on-mark);border-radius:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-size:.92rem}
+th{font-weight:600;color:var(--mute)}
+th:first-child,td:first-child{text-align:left}
+.data{margin:14px 0}
+.facts{max-width:62ch;margin:16px auto;line-height:1.9}
+.passage{background:var(--soft);border-radius:12px;padding:18px;margin:16px auto}
+/* session */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.clock{font:700 1.5rem var(--disp);font-variant-numeric:tabular-nums}
+.clock.over{color:var(--ko)}
+.progress{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:18px}
+.progress i{display:block;height:100%;background:var(--blue)}
+.question{max-width:780px;margin:0 auto}
+.prompt{font:600 1.15rem var(--body);text-align:center;margin:0 auto 6px}
+.choices{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:20px 0}
+.choice{position:relative;padding:8px 8px 8px;min-width:112px;min-height:112px;display:grid;place-items:center;border-width:2px}
+.choice .fig{width:92px;height:92px}
+.choice.text{min-height:0;padding:14px 20px;min-width:min(260px,100%)}
+.choice kbd{position:absolute;top:4px;left:8px;font:600 .72rem var(--body);color:var(--mute)}
+.choice.good{border-color:var(--ok);background:var(--ok-bg);opacity:1}
+.choice.bad{border-color:var(--ko);background:var(--ko-bg);opacity:1}
+.answer{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.answer input{font:700 1.5rem var(--disp);text-align:center;width:200px;padding:9px;border:2px solid var(--blue);border-radius:10px;background:var(--card);color:var(--ink)}
+.answer input.pip{width:90px}
+.answer label{display:grid;justify-items:center;font-size:.8rem;color:var(--mute)}
+.center{justify-content:center;text-align:center}
+.fb{border-radius:var(--r);border:2px solid;padding:20px;margin-top:20px;background:var(--card)}
+.fb.ok{border-color:var(--ok)}.fb.ko{border-color:var(--ko)}
+.fb h3{margin-bottom:10px}.fb.ok h3{color:var(--ok)}.fb.ko h3{color:var(--ko)}
+.fb h4{margin:16px 0 4px;font-size:.95rem}
+.fb ol{margin:0;padding-left:20px;max-width:70ch}
+/* réglages */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chip{border-radius:99px;padding:7px 15px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.qgrid{display:flex;flex-wrap:wrap;gap:6px}
+.qgrid button{width:44px;padding:8px 0;font-variant-numeric:tabular-nums}
+.qgrid .good{background:var(--ok-bg);border-color:var(--ok)}.qgrid .bad{background:var(--ko-bg);border-color:var(--ko)}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}
+textarea{width:100%;min-height:90px;font:400 .8rem ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+/* analytics */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi b{display:block;font:800 2rem var(--disp)}
+.acc{position:relative;height:12px;background:var(--soft);border-radius:4px;min-width:130px}
+.acc i{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:0 4px 4px 0}
+.acc u{position:absolute;top:5px;height:2px;background:var(--ink);opacity:.65}
+.tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:.8rem;font-weight:600;background:var(--soft);white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.ko{background:var(--ko-bg);color:var(--ko)}
+.chart{width:100%;max-width:720px;height:auto;display:block;margin:auto}
+.chart text{font:500 12px var(--body);fill:var(--mute)}
+.chart .grid-l{stroke:var(--line);stroke-width:1}
+.chart .dot{fill:var(--blue);stroke:var(--card);stroke-width:2}
+.chart .ln{fill:none;stroke:var(--blue);stroke-width:2}
+#tip{position:fixed;z-index:9;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:8px;font-size:.82rem;pointer-events:none;max-width:260px}
+@media (max-width:620px){.doors{grid-template-columns:1fr 1fr;gap:10px}.door{padding:16px;min-height:180px;font-size:.85rem}.cell{width:70px;height:70px}.matrix{grid-template-columns:repeat(3,78px)}.matrix .cell{width:78px;height:78px}.tile{min-width:48px;height:54px;font-size:1.25rem}.choice{min-width:130px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.door:hover{transform:none}}
+
+/* familles */
+.fam-suites{--f:#2d46d6;--on-f:#fff}.fam-chiffres{--f:#08734d;--on-f:#fff}.fam-formes{--f:#7236c9;--on-f:#fff}.fam-deduction{--f:#b04a05;--on-f:#fff}.fam-verbal{--f:#b3265f;--on-f:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fam-suites{--f:#8fa0ff;--on-f:#0c1130}:root:not([data-theme="light"]) .fam-chiffres{--f:#52d6a4;--on-f:#06251a}:root:not([data-theme="light"]) .fam-formes{--f:#c29bff;--on-f:#1e0b3d}:root:not([data-theme="light"]) .fam-deduction{--f:#ffa866;--on-f:#331500}:root:not([data-theme="light"]) .fam-verbal{--f:#ff94bb;--on-f:#3b0a1e}}
+:root[data-theme="dark"] .fam-suites{--f:#8fa0ff;--on-f:#0c1130}:root[data-theme="dark"] .fam-chiffres{--f:#52d6a4;--on-f:#06251a}:root[data-theme="dark"] .fam-formes{--f:#c29bff;--on-f:#1e0b3d}:root[data-theme="dark"] .fam-deduction{--f:#ffa866;--on-f:#331500}:root[data-theme="dark"] .fam-verbal{--f:#ff94bb;--on-f:#3b0a1e}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.mode{border-radius:18px;padding:24px;text-decoration:none;display:grid;gap:6px;border:2px solid}
+.mode b{font:800 1.9rem/1.1 var(--disp)}
+.mode.training{background:var(--soft);border-color:var(--blue);color:var(--ink)}
+.mode.exam-mode{background:#121a35;border-color:#ffd43b;color:#fff}.mode.exam-mode b{color:#ffd43b}
+.families{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.fambox{grid-column:span 2;background:var(--f);color:var(--on-f);border-radius:20px;padding:22px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;text-decoration:none}
+.fambox:nth-child(n+4){grid-column:span 3}
+.fambox i{font:700 1.5rem var(--disp);font-style:normal;margin-bottom:auto;opacity:.85}
+.fambox b{font:800 2.3rem/1.1 var(--disp)}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.typebox{border:2px solid var(--f);background:color-mix(in srgb,var(--f) 14%,var(--card));border-radius:16px;padding:20px;min-height:130px;display:grid;align-content:end;gap:4px;text-decoration:none;color:var(--ink)}
+.typebox b{font:700 1.3rem/1.2 var(--disp);color:var(--f)}
+.typebox.all{background:var(--f);color:var(--on-f)}.typebox.all b{color:var(--on-f)}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+button.levelbox{border:2px solid var(--f);border-radius:18px;padding:22px;min-height:210px;display:grid;align-content:end;justify-items:start;gap:4px;text-align:left;color:var(--ink)}
+.levelbox i{font-style:normal;margin-bottom:18px}.levelbox b{font:800 2rem/1.1 var(--disp)}.levelbox small{margin-top:10px;font-weight:500}
+button.levelbox.l1{background:color-mix(in srgb,var(--f) 10%,var(--card))}
+button.levelbox.l2{background:color-mix(in srgb,var(--f) 28%,var(--card))}
+button.levelbox.l3{background:var(--f);color:var(--on-f)}
+button.levelbox:hover,.typebox:hover,.fambox:hover,.mode:hover{transform:translateY(-2px);border-color:var(--ink)}
+.crumbs{font-size:.9rem;margin-bottom:10px}
+.famtitle{color:var(--f)}
+.fam-suites .chip,.fam-chiffres .chip,.fam-formes .chip,.fam-deduction .chip,.fam-verbal .chip{border-color:var(--f);background:color-mix(in srgb,var(--f) 10%,var(--card))}
+[class*="fam-"] .chip[aria-pressed="true"]{background:var(--f);border-color:var(--f);color:var(--on-f)}
+a.card.tinted{background:color-mix(in srgb,var(--f) 12%,var(--card));border-color:var(--f)}
+.examcard{border-top:6px solid var(--blue)}
+/* épreuve : énoncé teinté, propositions détachées */
+.stage{border:2px solid color-mix(in srgb,var(--f) 55%,var(--line));border-top:8px solid var(--f)}
+.stage .tile:not(.q),.stage .cell:not(.q),.stage .domino:not(.q){background:color-mix(in srgb,var(--f) 11%,var(--card));border-color:color-mix(in srgb,var(--f) 60%,var(--line))}
+.stage .cell .fig{--card:color-mix(in srgb,var(--f) 11%,var(--card))}
+.stage .choices{border-top:2px dashed color-mix(in srgb,var(--f) 45%,var(--line));padding-top:18px}
+.stage .choice:not(.good):not(.bad){border-color:var(--f);background:var(--card);box-shadow:0 4px 0 color-mix(in srgb,var(--f) 35%,transparent)}
+.progress i{background:var(--f,var(--blue))}
+@media (max-width:700px){.families{grid-template-columns:1fr 1fr}.fambox,.fambox:nth-child(n+4){grid-column:span 1;min-height:150px;padding:16px}.fambox:last-child{grid-column:span 2}.fambox b{font-size:1.6rem}.fambox span{font-size:.82rem}.levelbox{min-height:150px!important}}
+.latin.n6{grid-template-columns:repeat(6,48px)}.latin.n6 .cell{padding:5px}@media (max-width:420px){.latin.n6{grid-template-columns:repeat(6,42px)}}
+
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="#accueil"><span class="mark">?</span>La case manquante</a>
+<nav id="nav"><a href="#play">Play</a><a href="#cours">Cours</a><a href="#stats">Analytics</a></nav></header>
+<main id="app"></main>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+/* Outils communs : hasard reproductible, alphabet, rendu SVG, registre des catégories. */
+(function (g) {
+  const L = g.LAB = g.LAB || {};
+  L.hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  L.rng = seed => {
+    let a = L.hash(String(seed));
+    const r = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    r.int = (a, b) => a + Math.floor(r() * (b - a + 1));
+    r.pick = arr => arr[Math.floor(r() * arr.length)];
+    r.shuffle = arr => { const x = arr.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+    return r;
+  };
+  L.mod = (n, m) => ((n % m) + m) % m;
+  L.chr = n => String.fromCharCode(65 + L.mod(n - 1, 26));       // 1 -> A
+  L.pos = c => c.charCodeAt(0) - 64;                             // A -> 1
+  L.sg = n => (n >= 0 ? '+' + n : '−' + Math.abs(n));
+  L.fr = n => Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100).replace('.', ',');
+
+  L.tiles = items => '<div class="tiles">' + items.map(v => v === null ? '<span class="tile q">?</span>' : '<span class="tile">' + v + '</span>').join('') + '</div>';
+
+  L.categories = [];
+  L.register = c => L.categories.push(c);
+  L.cat = id => L.categories.find(c => c.id === id);
+  L.PER_LEVEL = 30;
+  L.bankSize = (c, lv) => c.items ? c.items.filter(i => i.level === lv).length : L.PER_LEVEL;
+
+  /* Une question est entièrement définie par (catégorie, niveau, numéro). */
+  const cache = {};
+  const signature = q => q.prompt + q.html + (q.choices ? q.choices.slice().sort().join() : q.answer);
+  /* La banque d'un niveau est construite dans l'ordre, en relançant le tirage en cas de doublon. */
+  function bank(c, level) {
+    const k = c.id + ':' + level;
+    if (cache[k]) return cache[k];
+    const seen = new Set();
+    return cache[k] = Array.from({ length: L.bankSize(c, level) }, (_, i) => {
+      const n = i + 1, id = k + ':' + n;
+      let q;
+      for (let t = 0; t < 40; t++) {
+        const r = L.rng('v2|' + id + '|' + t);
+        if (c.items) q = c.make(c.items.filter(x => x.level === level)[i], r);
+        else q = c.rules[level][i % c.rules[level].length](r, level);
+        if (!seen.has(signature(q))) break;
+      }
+      seen.add(signature(q));
+      return Object.assign({ id, cat: c.id, level, n, target: c.target[level - 1] }, q);
+    });
+  }
+  L.build = (catId, level, n) => bank(L.cat(catId), level)[n - 1];
+
+  /* QCM : la bonne réponse + des distracteurs, dédoublonnés puis mélangés. */
+  L.qcm = (r, good, bads) => {
+    const seen = new Set([good]), others = [];
+    for (const b of bads) { if (b != null && !seen.has(b)) { seen.add(b); others.push(b); } if (others.length === 3) break; }
+    const choices = r.shuffle([good, ...others]);
+    return { kind: 'qcm', choices, correct: choices.indexOf(good) };
+  };
+
+  const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[\s%€]/g, '').replace('−', '-');
+  L.toNumber = s => {
+    s = norm(s).replace(',', '.').replace(/^\+/, '');
+    if (/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(s)) { const [a, b] = s.split('/').map(Number); return a / b; }
+    return /^-?(\d+(\.\d*)?|\.\d+)$/.test(s) ? Number(s) : NaN;
+  };
+  L.check = (q, given) => {
+    if (given == null) return false;
+    if (q.kind === 'qcm') return given === q.correct;
+    if (q.kind === 'domino') return norm(given[0]) === String(q.answer[0]) && norm(given[1]) === String(q.answer[1]);
+    if (typeof q.answer === 'number') { const v = L.toNumber(given); return Math.abs(v - q.answer) <= (q.tol || 1e-9); }
+    return norm(given).replace(/[-,;.]/g, '') === norm(q.answer).replace(/[-,;.]/g, '');
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Catégories à réponse libre : suites, lettres, dominos, grilles, codes, données. */
+(function (g) {
+  const L = g.LAB, { chr, pos, sg, mod, tiles, fr } = L;
+
+  /* ---------- Suites numériques ---------- */
+  function numQ(r, level, seq, rule, steps, spot, noGap) {
+    let k = seq.length - 1;
+    if (!noGap && level > 1 && r() < 0.3) k = r.int(Math.max(3, seq.length - 4), seq.length - 2);
+    const shown = seq.map((v, i) => i === k ? null : v);
+    return { kind: 'input', prompt: k === seq.length - 1 ? 'Quel nombre complète la suite ?' : 'Quel nombre manque dans la suite ?',
+      html: tiles(shown), answer: seq[k], rule, steps: [...steps, 'Suite complète : ' + seq.join(', ') + '. Le terme cherché est ' + seq[k] + '.'], spot, inputmode: 'text' };
+  }
+  const gen = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+  const rec = (init, n, f) => { const s = init.slice(); while (s.length < n) s.push(f(s, s.length)); return s; };
+  const diffs = s => s.slice(1).map((v, i) => sg(v - s[i])).join('  ');
+
+  const num = {
+    1: [
+      (r, l) => { const a = r.int(2, 40), d = r.pick([3,4,6,7,8,9,11,12,13,-3,-4,-6,-7]); const s = gen(6, i => a + 100 * (d < 0) + i * d);
+        return numQ(r, l, s, 'Suite arithmétique', ['Écarts entre termes : ' + diffs(s) + '.', 'L’écart est constant (' + sg(d) + ').'], 'Calcule toujours les écarts en premier. S’ils sont identiques, c’est terminé.'); },
+      (r, l) => { const q = r.pick([2,3]), a = r.int(2, q === 2 ? 9 : 5); const s = gen(6, i => a * q ** i);
+        return numQ(r, l, s, 'Suite géométrique', ['Chaque terme vaut le précédent × ' + q + '.'], 'Les nombres explosent et les écarts grossissent proportionnellement : teste le quotient entre deux termes.'); },
+      (r, l) => { const a = r.int(1, 20), d = r.int(1, 5), k = r.int(1, 3); const s = rec([a], 6, (s, i) => s[i-1] + d + (i-1) * k);
+        return numQ(r, l, s, 'Écarts croissants', ['Écarts : ' + diffs(s) + '.', 'Les écarts augmentent eux-mêmes de ' + k + ' à chaque pas.'], 'Si les écarts ne sont pas constants, calcule les écarts des écarts.'); },
+      (r, l) => { const a = r.int(10, 40), u = r.int(5, 12), d = r.int(1, 4); const s = rec([a], 7, (s, i) => s[i-1] + (i % 2 ? u : -d));
+        return numQ(r, l, s, 'Opérations alternées', ['On alterne +' + u + ' puis −' + d + '.'], 'La suite monte et descend en dents de scie : cherche deux opérations qui alternent.'); }
+    ],
+    2: [
+      (r, l) => { const m = r.pick([2,3]), b = r.pick([-3,-2,-1,1,2,3,4]), a = r.int(3, 7); const s = rec([a], 6, (s, i) => s[i-1] * m + b);
+        return numQ(r, l, s, 'Multiplier puis ajouter', ['Chaque terme = précédent × ' + m + ' ' + sg(b) + '.', 'Écarts : ' + diffs(s) + ' (ils sont multipliés par ' + m + ').'], 'Croissance rapide mais quotient jamais exact : teste ×2 ou ×3 puis regarde le reste.'); },
+      (r, l) => { const a = r.int(2, 15), b = r.int(40, 70), d = r.int(2, 7), e = r.int(2, 7); const s = gen(8, i => i % 2 ? b - (i >> 1) * e : a + (i >> 1) * d);
+        return numQ(r, l, s, 'Deux suites entrelacées', ['Rangs impairs : ' + s.filter((_, i) => !(i % 2)).join(', ') + ' (' + sg(d) + ').', 'Rangs pairs : ' + s.filter((_, i) => i % 2).join(', ') + ' (' + sg(-e) + ').'], 'Suite longue (7 termes ou plus) qui zigzague sans logique apparente : lis un terme sur deux.'); },
+      (r, l) => { const k = r.pick([-3,-2,-1,1,2,3,5]), st = r.int(2, 6); const s = gen(6, i => (st + i) ** 2 + k);
+        return numQ(r, l, s, 'Carrés décalés', ['Chaque terme est un carré ' + sg(k) + ' : ' + gen(6, i => (st+i) + '²' + sg(k)).join(', ') + '.', 'Écarts : ' + diffs(s) + ' (ils augmentent de 2).'], 'Des écarts impairs consécutifs (+7, +9, +11…) signalent des carrés. Connais-les jusqu’à 25².'); },
+      (r, l) => { const a = r.int(1, 7), b = r.int(2, 9); const s = rec([a, b], 7, (s, i) => s[i-1] + s[i-2]);
+        return numQ(r, l, s, 'Somme des deux précédents', ['Chaque terme = somme des deux précédents (' + s[0] + ' + ' + s[1] + ' = ' + s[2] + ').'], 'Les écarts reproduisent la suite elle-même, décalée : logique de Fibonacci.'); },
+      (r, l) => { const a = r.int(2, 20), d = r.int(1, 4), q = 2; const s = rec([a], 7, (s, i) => s[i-1] + d * q ** (i-1));
+        return numQ(r, l, s, 'Écarts géométriques', ['Écarts : ' + diffs(s) + '.', 'Les écarts doublent à chaque pas.'], 'Calcule les écarts : s’ils sont multipliés par une constante, prolonge cette progression.'); },
+      (r, l) => { const m = r.pick([2,3]), p = r.int(2, 8), a = r.int(2, 6); const s = rec([a], 7, (s, i) => i % 2 ? s[i-1] * m : s[i-1] - p + (m === 2 ? p * 2 : 0));
+        const add = m === 2 ? p : -p;
+        return numQ(r, l, s, 'Alternance × puis ±', ['On alterne ×' + m + ' puis ' + sg(add) + '.'], 'Un saut multiplicatif suivi d’un petit pas : compare les termes deux à deux.'); },
+      (r, l) => { const n0 = r.int(1, 4), d = r.int(1, 3), m0 = r.int(3, 8), e = r.int(2, 4); const nu = gen(5, i => n0 + i * d), de = gen(5, i => m0 + i * e);
+        const s = nu.map((v, i) => v + '/' + de[i]);
+        return { kind: 'input', prompt: 'Quelle fraction complète la suite ? (format a/b)', html: tiles([...s.slice(0, 4), null]), answer: s[4], rule: 'Suite de fractions', inputmode: 'text',
+          steps: ['Numérateurs : ' + nu.join(', ') + ' (+' + d + ').', 'Dénominateurs : ' + de.join(', ') + ' (+' + e + ').', 'Réponse : ' + s[4] + ' (écriture non simplifiée).'], spot: 'Traite numérateur et dénominateur comme deux suites indépendantes. Ne simplifie pas avant d’avoir trouvé la règle.' }; }
+    ],
+    3: [
+      (r, l) => { const s = rec([r.int(1,4), r.int(1,5), r.int(2,6)], 8, (s, i) => s[i-1] + s[i-2] + s[i-3]);
+        return numQ(r, l, s, 'Somme des trois précédents', ['Chaque terme = somme des trois précédents.'], 'Quand la somme de deux termes est un peu trop petite, ajoute le troisième.'); },
+      (r, l) => { const k = r.pick([-2,-1,1,2,3]), st = r.int(1, 3); const s = gen(6, i => (st+i) ** 3 + k);
+        return numQ(r, l, s, 'Cubes décalés', ['Termes : ' + gen(6, i => (st+i) + '³' + sg(k)).join(', ') + '.'], 'Mémorise 1, 8, 27, 64, 125, 216, 343, 512, 729 : un décalage de 1 ou 2 autour de ces valeurs saute aux yeux.'); },
+      (r, l) => { const P = [2,3,5,7,11,13,17,19,23,29,31,37], k = r.int(0, 4), a = r.int(3, 30); const s = rec([a], 7, (s, i) => s[i-1] + P[k+i-1]);
+        return numQ(r, l, s, 'Écarts premiers', ['Écarts : ' + diffs(s) + '.', 'Ce sont les nombres premiers consécutifs.'], 'Des écarts qui montent de façon irrégulière (2, 4, 2, 4 entre eux) : pense aux nombres premiers.'); },
+      (r, l) => { const a = r.int(2, 5), k = r.pick([-1,1,2]); const s = rec([a], 6, (s, i) => s[i-1] * (i + 1) + k);
+        return numQ(r, l, s, 'Multiplicateur croissant', ['×2 ' + sg(k) + ', puis ×3 ' + sg(k) + ', puis ×4 ' + sg(k) + ', etc.'], 'Le quotient entre termes augmente d’environ 1 à chaque pas.'); },
+      (r, l) => { const a = r.int(1, 9), b = r.int(2, 9), d = r.int(3, 9); const s = gen(10, i => i % 2 ? b * 2 ** (i >> 1) : a + d * (i >> 1) + (i >> 1) * ((i >> 1) - 1));
+        return numQ(r, l, s, 'Entrelacement mixte', ['Rangs impairs : ' + s.filter((_, i) => !(i%2)).join(', ') + ' (écarts croissant de 2).', 'Rangs pairs : ' + s.filter((_, i) => i%2).join(', ') + ' (×2).'], 'Si une suite longue paraît chaotique, sépare-la en deux : chaque moitié peut avoir une règle différente.'); },
+      (r, l) => { const a = r.int(2, 20), st = r.int(1, 3); const s = rec([a], 6, (s, i) => s[i-1] + (st + i - 1) ** 2);
+        return numQ(r, l, s, 'Écarts carrés', ['Écarts : ' + diffs(s) + '.', 'Ce sont les carrés de ' + st + ', ' + (st+1) + ', ' + (st+2) + '…'], 'Reconnais 1, 4, 9, 16, 25, 36 dans la ligne des écarts.'); },
+      (r, l) => { const s = rec([r.int(11, 60)], 6, (s, i) => s[i-1] + String(s[i-1]).split('').reduce((x, y) => x + +y, 0));
+        return numQ(r, l, s, 'Ajout de la somme des chiffres', ['Chaque terme = précédent + somme de ses chiffres.', 'Exemple : ' + s[0] + ' → ' + s[0] + ' + (' + String(s[0]).split('').join('+') + ') = ' + s[1] + '.'], 'Écarts petits, irréguliers et sans tendance : regarde les chiffres des termes eux-mêmes.'); },
+      (r, l) => { const a = r.pick([[1,2],[2,2],[1,3],[2,3]]), k = r.pick([0,1]); const s = rec(a, 6, (s, i) => s[i-1] * s[i-2] + k);
+        return numQ(r, l, s, 'Produit des deux précédents', ['Chaque terme = produit des deux précédents' + (k ? ' ' + sg(k) : '') + '.'], 'Explosion très brutale : teste le produit des deux termes précédents.', true); }
+    ]
+  };
+  L.register({ id: 'num', group: 'Suites', name: 'Suites numériques', blurb: 'Trouver le terme manquant, sans propositions.', target: [30, 45, 60], rules: num,
+    reflex: '1) Écarts. 2) Écarts des écarts. 3) Quotients. 4) Un terme sur deux. 5) Somme ou produit des précédents. 6) Carrés, cubes, premiers, chiffres.' });
+
+  /* ---------- Suites de lettres ---------- */
+  const AL = 'Écris l’alphabet numéroté (A=1, E=5, J=10, O=15, T=20, Y=25) et raisonne sur les rangs.';
+  function letQ(r, items, rule, steps, spot) {
+    return { kind: 'input', prompt: 'Qu’est-ce qui complète la suite ?', html: tiles([...items.slice(0, -1), null]), answer: items[items.length-1], rule, steps, spot, inputmode: 'text' };
+  }
+  const ranks = a => 'Rangs : ' + a.map(pos).join(', ') + '.';
+  const initials = (list, label, src) => r => { const len = r.int(5, list.length - 1); const part = list.slice(0, len + 1);
+    return letQ(r, part.map(w => w[0]), 'Initiales d’une liste connue', ['Ce sont les initiales ' + label + ' : ' + part.join(', ') + '.', 'Réponse : ' + part[len][0] + '.'], src || 'Si les rangs ne donnent rien, pense à des initiales : jours, mois, nombres, planètes, couleurs, notes.'); };
+  const letters = {
+    1: [
+      r => { const st = r.int(1, 26), d = r.pick([2,3,4,5]); const s = gen(6, i => chr(st + i * d));
+        return letQ(r, s, 'Pas constant', [ranks(s), 'On avance de ' + d + ' lettres à chaque fois (après Z on repart à A).'], AL); },
+      r => { const st = r.int(1, 26), d = r.pick([1,2,3,4]); const s = gen(6, i => chr(st - i * d));
+        return letQ(r, s, 'Pas à rebours', [ranks(s), 'On recule de ' + d + ' à chaque fois.'], AL); },
+      r => { const a = r.int(1, 8), d = r.int(1, 3), o = r.int(1, 5); const s = gen(5, i => chr(a + i*d) + chr(a + o + i*d));
+        return letQ(r, s, 'Paires parallèles', ['Première lettre : +' + d + '. Deuxième lettre : +' + d + '.'], 'Traite chaque position du groupe comme une suite indépendante.'); }
+    ],
+    2: [
+      r => { const st = r.int(1, 12); const s = rec([st], 7, (s, i) => s[i-1] + i).map(chr);
+        return letQ(r, s, 'Pas croissant', [ranks(s), 'Le saut augmente de 1 : +1, +2, +3, +4…'], AL); },
+      r => { const st = r.int(5, 15), u = r.int(3, 6), d = r.int(1, 2); const s = rec([st], 7, (s, i) => s[i-1] + (i % 2 ? u : -d)).map(chr);
+        return letQ(r, s, 'Sauts alternés', [ranks(s), 'On alterne +' + u + ' et −' + d + '.'], AL); },
+      r => { const a = r.int(1, 10), b = r.int(15, 26), d = r.int(1, 3), e = r.int(1, 3); const s = gen(8, i => chr(i % 2 ? b - (i>>1)*e : a + (i>>1)*d));
+        return letQ(r, s, 'Deux alphabets entrelacés', ['Rangs impairs : ' + s.filter((_, i) => !(i%2)).join(' ') + ' (+' + d + ').', 'Rangs pairs : ' + s.filter((_, i) => i%2).join(' ') + ' (−' + e + ').'], 'Longue suite qui saute d’un bout à l’autre de l’alphabet : lis un terme sur deux.'); },
+      r => { const a = r.int(1, 6), d = r.int(1, 3); const s = gen(5, i => chr(a + i*d) + chr(27 - a - i*d));
+        return letQ(r, s, 'Paires miroir', ['La première lettre avance de ' + d + ', la seconde recule de ' + d + '.', 'Les deux lettres sont symétriques : leurs rangs totalisent 27.'], 'A↔Z, B↔Y, C↔X… Si la somme des rangs vaut 27, c’est un miroir.'); },
+      initials(['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'], 'des jours de la semaine'),
+      initials(['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'], 'des mois')
+    ],
+    3: [
+      r => { const a = r.int(1, 26), b = r.int(1, 26), c = r.int(1, 26), d = r.pick([1,2,3]), e = r.pick([-1,-2,-3]), f = r.pick([4,5]); const s = gen(5, i => chr(a+i*d) + chr(b+i*e) + chr(c+i*f));
+        return letQ(r, s, 'Triplets indépendants', ['1re lettre : ' + sg(d) + '. 2e : ' + sg(e) + '. 3e : +' + f + '.'], 'Découpe en colonnes. Résous la plus facile d’abord, puis les autres.'); },
+      r => { const k = r.int(0, 3); const s = gen(6, i => chr((i+1) ** 2 + k));
+        return letQ(r, s, 'Rangs carrés', [ranks(s), 'Ce sont les carrés 1, 4, 9, 16, 25, 36' + (k ? ' +' + k : '') + ' (modulo 26).'], AL); },
+      r => { const a = r.int(1, 4), b = r.int(1, 5); const s = rec([a, b], 7, (s, i) => s[i-1] + s[i-2]).map(chr);
+        return letQ(r, s, 'Fibonacci en lettres', [ranks(s), 'Chaque rang = somme des deux précédents, modulo 26.'], AL); },
+      r => { const P = [2,3,5,7,11,13,17,19,23,29,31,37,41], k = r.int(0, 3), o = r.int(0, 2); const s = gen(7, i => chr(P[k+i] + o));
+        return letQ(r, s, 'Rangs premiers', [ranks(s), 'Nombres premiers consécutifs' + (o ? ' décalés de ' + o : '') + ' (modulo 26).'], AL); },
+      r => { const st = r.int(1, 20), q = r.pick([2,3]); const s = rec([st], 6, (s, i) => s[i-1] + q * i).map(chr);
+        return letQ(r, s, 'Sauts multiples', [ranks(s), 'Les sauts valent +' + q + ', +' + 2*q + ', +' + 3*q + '… (modulo 26).'], AL); },
+      initials(['Un','Deux','Trois','Quatre','Cinq','Six','Sept','Huit','Neuf','Dix'], 'des nombres en toutes lettres'),
+      initials(['Mercure','Vénus','Terre','Mars','Jupiter','Saturne','Uranus','Neptune'], 'des planètes dans l’ordre'),
+      initials(['Rouge','Orange','Jaune','Vert','Bleu','Indigo','Violet'], 'des couleurs de l’arc-en-ciel')
+    ]
+  };
+  L.register({ id: 'lettres', group: 'Suites', name: 'Suites de lettres', blurb: 'Alphabet, rangs, entrelacements, initiales.', target: [30, 45, 60], rules: letters,
+    reflex: 'Convertis en rangs, puis applique la méthode des suites numériques. Sinon : un terme sur deux, colonnes, initiales.' });
+
+  /* ---------- Suites alphanumériques ---------- */
+  const mixQ = (r, s, rule, steps, spot) => letQ(r, s, rule, steps, spot || 'Sépare les lettres et les chiffres : deux suites, parfois liées par le rang de la lettre.');
+  const alnum = {
+    1: [
+      r => { const a = r.int(1, 8), d = r.int(1, 3), n = r.int(1, 9), e = r.int(2, 5); const s = gen(5, i => chr(a+i*d) + (n+i*e));
+        return mixQ(r, s, 'Lettre et nombre indépendants', ['Lettre : +' + d + '. Nombre : +' + e + '.']); },
+      r => { const a = r.int(14, 26), d = r.int(1, 3), n = r.int(2, 4); const s = gen(5, i => (n * 2 ** i) + chr(a - i*d));
+        return mixQ(r, s, 'Doublement et recul', ['Nombre : ×2. Lettre : −' + d + '.']); }
+    ],
+    2: [
+      r => { const a = r.int(1, 10), d = r.int(2, 4), m = r.pick([2,3]), k = r.pick([-1,0,1]); const s = gen(5, i => chr(a+i*d) + ((a+i*d)*m + k));
+        return mixQ(r, s, 'Nombre lié au rang', ['Lettre : +' + d + '.', 'Nombre = rang de la lettre × ' + m + (k ? ' ' + sg(k) : '') + '.']); },
+      r => { const a = r.int(1, 8), st = r.int(1, 4); const s = gen(5, i => chr(a + i*(i+1)/2) + ((st+i) ** 2));
+        return mixQ(r, s, 'Saut croissant et carrés', ['Lettre : sauts +1, +2, +3, +4.', 'Nombre : carrés consécutifs à partir de ' + st + '².']); },
+      r => { const a = r.int(1, 10), n = r.int(30, 60), d = r.int(3, 7); const s = gen(5, i => chr(a+2*i) + (n - d*i) + chr(26 - a - i));
+        return mixQ(r, s, 'Sandwich lettre-nombre-lettre', ['1re lettre : +2. Nombre : −' + d + '. Dernière lettre : −1.']); }
+    ],
+    3: [
+      r => { const a = r.int(1, 6), d = r.int(1, 3); const s = gen(5, i => chr(a+i*d) + chr(a+i*d+2) + (2*(a+i*d)+2));
+        return mixQ(r, s, 'Nombre = somme des rangs', ['Les deux lettres avancent de ' + d + '.', 'Le nombre est la somme de leurs rangs.']); },
+      r => { const a = r.int(1, 5), s0 = r.int(2, 5), u = r.int(3, 6); const s = gen(6, i => i % 2 ? (s0 * 3 ** (i>>1)) + chr(26 - a - (i>>1)*2) : chr(a + (i>>1)*3) + (50 - (i>>1)*u));
+        return mixQ(r, s, 'Alternance de formats', ['Blocs « lettre-nombre » : lettre +3, nombre −' + u + '.', 'Blocs « nombre-lettre » : nombre ×3, lettre −2.'], 'Le format change un terme sur deux : ce sont deux suites distinctes.'); },
+      r => { const a = r.int(1, 7), d = r.int(2, 3); const s = gen(5, i => chr(a+i*d) + ((a+i*d) ** 2 - i));
+        return mixQ(r, s, 'Rang au carré corrigé', ['Lettre : +' + d + '.', 'Nombre = rang² − position (0, 1, 2, 3, 4).']); }
+    ]
+  };
+  L.register({ id: 'alnum', group: 'Suites', name: 'Suites alphanumériques', blurb: 'Lettres et chiffres combinés.', target: [35, 50, 70], rules: alnum,
+    reflex: 'Isole chaque composante, résous-la seule, puis cherche un lien rang ↔ nombre.' });
+
+  /* ---------- Dominos ---------- */
+  const PIPS = { 0: [], 1: [[1,1]], 2: [[0,0],[2,2]], 3: [[0,0],[1,1],[2,2]], 4: [[0,0],[2,0],[0,2],[2,2]], 5: [[0,0],[2,0],[1,1],[0,2],[2,2]], 6: [[0,0],[2,0],[0,1],[2,1],[0,2],[2,2]] };
+  L.domino = (d) => { const half = (v, y) => v === '?' ? '<text x="25" y="' + (y+34) + '" text-anchor="middle" class="dq">?</text>' : PIPS[v].map(([c, rr]) => '<circle cx="' + (12 + c*13) + '" cy="' + (y + 12 + rr*13) + '" r="4.6" fill="currentColor"/>').join('');
+    return '<svg class="domino' + (d[0] === '?' ? ' q' : '') + '" viewBox="0 0 50 100" role="img" aria-label="domino ' + d[0] + ' / ' + d[1] + '"><rect x="1.5" y="1.5" width="47" height="97" rx="8" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="8" x2="42" y1="50" y2="50" stroke="currentColor" stroke-width="2"/>' + half(d[0], 0) + half(d[1], 50) + '</svg>'; };
+  const M7 = 'Les dominos comptent en boucle : après 6 vient 0, avant 0 vient 6.';
+  function domQ(list, rule, steps, spot) {
+    return { kind: 'domino', prompt: 'Quel domino complète la série ?', html: '<div class="dominos">' + list.slice(0, -1).map(L.domino).join('') + L.domino(['?','?']) + '</div>', answer: list[list.length-1], rule,
+      steps: [...steps, M7, 'Réponse : ' + list[list.length-1].join(' en haut, ') + ' en bas.'], spot };
+  }
+  const m7 = v => mod(v, 7), nz = r => r.pick([1,2,3,-1,-2]);
+  const dom = {
+    1: [
+      r => { const a = r.int(0,6), b = r.int(0,6), d = nz(r), e = nz(r); return domQ(gen(6, i => [m7(a+i*d), m7(b+i*e)]), 'Haut et bas indépendants', ['Haut : ' + sg(d) + ' à chaque domino.', 'Bas : ' + sg(e) + '.'], 'Lis la ligne du haut seule, puis la ligne du bas.'); },
+      r => { const a = r.int(0,6), o = r.int(1,6), d = nz(r); return domQ(gen(6, i => [m7(a+i*d), m7(a+i*d+o)]), 'Écart fixe haut-bas', ['Haut : ' + sg(d) + '. Le bas vaut toujours haut +' + o + ' (modulo 7).'], 'Vérifie le lien vertical à l’intérieur de chaque domino.'); }
+    ],
+    2: [
+      r => { const a = r.int(0,6), b = r.int(0,6); return domQ(gen(6, i => [m7(a + i*(i+1)/2), m7(b - i)]), 'Pas croissant', ['Haut : +1, +2, +3, +4, +5.', 'Bas : −1.'], 'Si l’écart change, note la suite des écarts sous les dominos.'); },
+      r => { const a = r.int(0,6), b = r.int(0,6), c = r.int(0,6), d = r.int(0,6), e = nz(r), f = nz(r); return domQ(gen(8, i => i % 2 ? [m7(c+(i>>1)*f), m7(d-(i>>1)*e)] : [m7(a+(i>>1)*e), m7(b+(i>>1)*f)]), 'Séries entrelacées', ['Dominos 1, 3, 5, 7 : haut ' + sg(e) + ', bas ' + sg(f) + '.', 'Dominos 2, 4, 6, 8 : haut ' + sg(f) + ', bas ' + sg(-e) + '.'], 'Sept dominos ou plus : compare un domino sur deux.'); },
+      r => { const a = r.int(0,6), b = r.int(0,6), d = nz(r); let t = a, u = b; const s = []; for (let i = 0; i < 6; i++) { s.push([t, u]); [t, u] = [m7(u + d), t]; }
+        return domQ(s, 'Passage en diagonale', ['Le haut d’un domino devient le bas du suivant.', 'Le nouveau haut = ancien bas ' + sg(d) + '.'], 'Retrouve les valeurs d’un domino dans le suivant, mais à l’autre étage.'); }
+    ],
+    3: [
+      r => { const a = r.int(0,6), u = r.pick([2,3]), d = r.pick([1,-1]); const f = rec([a], 12, (s, i) => s[i-1] + (i % 2 ? u : d)); return domQ(gen(6, i => [m7(f[2*i]), m7(f[2*i+1])]), 'Serpent haut → bas', ['Lis haut, bas, haut, bas… comme une seule suite.', 'On alterne ' + sg(u) + ' et ' + sg(d) + '.'], 'Quand aucune ligne ne marche seule, lis la série en serpent.'); },
+      r => { const a = r.int(0,6), b = r.int(0,6); const t = rec([a, r.int(1,6)], 7, (s, i) => m7(s[i-1] + s[i-2])); return domQ(gen(7, i => [t[i], m7(b - 2*i)]), 'Haut en somme modulo 7', ['Haut : somme des deux hauts précédents (modulo 7).', 'Bas : −2.'], 'Teste l’addition des deux dominos précédents.'); },
+      r => { const a = r.int(0,6), d = nz(r), s0 = r.int(0,6); return domQ(gen(6, i => [m7(a+i*d), m7(s0 + i - (a+i*d))]), 'Total progressif', ['Haut : ' + sg(d) + '.', 'Haut + bas (modulo 7) augmente de 1 à chaque domino : départ ' + s0 + '.'], 'Calcule le total de chaque domino : il suit parfois sa propre suite.'); }
+    ]
+  };
+  L.register({ id: 'dominos', group: 'Suites', name: 'Dominos', blurb: 'Deux valeurs à trouver, en boucle de 0 à 6.', target: [30, 50, 65], rules: dom,
+    reflex: 'Haut seul → bas seul → lien vertical → diagonale → un sur deux → serpent. Toujours modulo 7.' });
+
+  /* ---------- Carrés logiques ---------- */
+  function gridQ(r, rows, rule, steps, spot) {
+    const ri = r.int(0, 2), ci = r.int(0, 2), ans = rows[ri][ci];
+    if (rule.endsWith('(colonne 3)')) return gridAt(rows, 2, 2, rule, steps, spot);
+    return gridAt(rows, ri, ci, rule, steps, spot);
+  }
+  function gridAt(rows, ri, ci, rule, steps, spot) {
+    return { kind: 'input', prompt: 'Quel nombre manque dans le carré ?', html: '<div class="ngrid">' + rows.map((row, i) => row.map((v, j) => i === ri && j === ci ? '<span class="tile q">?</span>' : '<span class="tile">' + v + '</span>').join('')).join('') + '</div>',
+      answer: rows[ri][ci], rule, steps: [...steps, 'Ligne concernée : ' + rows[ri].join('  ') + '. Réponse : ' + rows[ri][ci] + '.'], spot, inputmode: 'text' };
+  }
+  const three = f => [0,1,2].map(f);
+  const GS = 'Cherche la relation sur une ligne complète, vérifie-la sur la deuxième, applique-la à la ligne trouée. Sinon, passe en colonnes.';
+  const grids = {
+    1: [
+      r => gridQ(r, three(() => { const a = r.int(3,30), b = r.int(3,30); return [a, b, a+b]; }), 'Addition en ligne', ['3e case = 1re + 2e.'], GS),
+      r => gridQ(r, three(() => { const a = r.int(2,12), b = r.int(2,9); return [a, b, a*b]; }), 'Multiplication en ligne', ['3e case = 1re × 2e.'], GS),
+      r => { const d = r.int(3,9); return gridQ(r, three(() => { const a = r.int(2,40); return [a, a+d, a+2*d]; }), 'Pas constant en ligne', ['Chaque ligne avance de ' + d + '.'], GS); }
+    ],
+    2: [
+      r => { const k = r.int(2,9); return gridQ(r, three(() => { const a = r.int(3,12), b = r.int(2,9); return [a, b, a*b-k]; }), 'Produit corrigé (colonne 3)', ['3e case = 1re × 2e − ' + k + '.'], GS); },
+      r => { const T = r.int(30,60); return gridQ(r, three(() => { const a = r.int(5,T/2|0), b = r.int(5,T/2-3|0); return [a, b, T-a-b]; }), 'Somme de ligne constante', ['Chaque ligne totalise ' + T + '.'], 'Additionne les lignes complètes : un total identique est la règle la plus fréquente.'); },
+      r => { const q = r.pick([2,3]); return gridQ(r, three(() => { const a = r.int(2,11); return [a, a*q, a*q*q]; }), 'Progression géométrique', ['Chaque case = précédente × ' + q + '.'], GS); },
+      r => { const k = r.int(2,4); return gridQ(r, three(() => { const a = r.int(2,15), b = r.int(2,15); return [a, b, (a+b)*k]; }), 'Somme multipliée (colonne 3)', ['3e case = (1re + 2e) × ' + k + '.'], GS); }
+    ],
+    3: [
+      r => gridQ(r, three(() => { const a = r.int(4,12), b = r.int(2,15); return [a, b, a*a-b]; }), 'Carré moins (colonne 3)', ['3e case = (1re)² − 2e.'], 'Si la 3e case est bien plus grande que la 1re, teste son carré.'),
+      r => gridQ(r, three(() => { const b = r.int(2,9), a = b + r.int(2,10); return [a, b, a*a-b*b]; }), 'Différence de carrés (colonne 3)', ['3e case = (1re)² − (2e)², soit (a−b)(a+b).'], GS),
+      r => gridQ(r, three(() => { const a = r.int(3,14), b = r.int(3,14); return [a, b, a*b+a+b]; }), 'Produit plus somme (colonne 3)', ['3e case = 1re × 2e + 1re + 2e.'], 'Compare la 3e case au produit : regarde ce que vaut le reste.'),
+      r => { const a = r.int(2,9), b = r.int(2,9), k = r.int(2,6); const rows = [[a, b, a+b+k]]; const c = r.int(5,15), d = r.int(5,15); rows.push([c, d, c+d+k]); rows.push([a+c, b+d, a+c+b+d+k]);
+        return gridAt(rows, 2, 2, 'Lignes liées et constante', ['Ligne 3 : les deux premières cases sont les sommes des colonnes.', '3e case = 1re + 2e + ' + k + ' sur chaque ligne.'], GS); }
+    ]
+  };
+  L.register({ id: 'carres', group: 'Chiffres', name: 'Carrés logiques', blurb: 'Grilles 3×3 de nombres à compléter.', target: [30, 50, 75], rules: grids, reflex: 'Sommes de lignes, puis opération entre cases 1 et 2, puis colonnes.' });
+
+  /* ---------- Codage ---------- */
+  const WORDS = ['CHAT','LUNE','PORTE','VENTE','BILAN','MARGE','DETTE','FONDS','ACTIF','RENTE','PLAN','CLIENT','MARQUE','PRIME','TAUX','COURS','FUSION','ACHAT','VALEUR','GAIN','LIVRE','TABLE','NUAGE','ROUTE','PIANO','SUCRE','TIGRE','BRAVO','CARTE','MONDE'];
+  const enc = (w, f) => w.split('').map((c, i) => chr(f(pos(c), i, w.length))).join('');
+  function codeQ(r, f, rule, steps, spot, pre) {
+    const [w1, w2, w3] = r.shuffle(WORDS), x = pre || (w => w);
+    const code = w => enc(x(w), f);
+    return { kind: 'input', prompt: 'Même code : comment s’écrit « ' + w3 + ' » ?', html: '<div class="codes"><div><b>' + w1 + '</b><span>devient</span><b>' + code(w1) + '</b></div><div><b>' + w2 + '</b><span>devient</span><b>' + code(w2) + '</b></div><div><b>' + w3 + '</b><span>devient</span><b class="qm">?</b></div></div>',
+      answer: code(w3), rule, steps: [...steps, w3 + ' donne ' + code(w3) + '.'], spot: spot || 'Compare lettre à lettre, position par position, et note le décalage sous chaque lettre.', inputmode: 'text' };
+  }
+  const codes = {
+    1: [
+      r => { const d = r.pick([1,2,3,-1,-2]); return codeQ(r, p => p + d, 'Décalage fixe', ['Chaque lettre est décalée de ' + sg(d) + ' rang(s).']); },
+      r => { const d = r.pick([4,5,-3,-4]); return codeQ(r, p => p + d, 'Grand décalage', ['Chaque lettre est décalée de ' + sg(d) + ' rangs.']); }
+    ],
+    2: [
+      r => codeQ(r, p => 27 - p, 'Alphabet miroir', ['Chaque lettre est remplacée par sa symétrique (A↔Z, B↔Y) : rang codé = 27 − rang.']),
+      r => { const d = r.int(1,3); return codeQ(r, (p, i) => p + (i % 2 ? -d : d), 'Décalage alterné', ['Positions impaires : +' + d + '. Positions paires : −' + d + '.']); },
+      r => codeQ(r, (p, i) => p + i + 1, 'Décalage par position', ['La 1re lettre avance de 1, la 2e de 2, la 3e de 3, etc.'])
+    ],
+    3: [
+      r => { const d = r.pick([1,2,-1]); return codeQ(r, p => p + d, 'Inversion + décalage', ['Le mot est d’abord lu à l’envers.', 'Puis chaque lettre est décalée de ' + sg(d) + '.'], 'Les décalages semblent aléatoires ? Compare la 1re lettre du code à la dernière du mot.', w => w.split('').reverse().join('')); },
+      r => codeQ(r, (p, i) => 27 - p + i, 'Miroir progressif', ['Lettre miroir (27 − rang), puis +0, +1, +2… selon la position.']),
+      r => { const [w1, w2, w3] = r.shuffle(WORDS), k = r.pick([1,2]); const f = w => w.split('').reduce((s, c) => s + pos(c), 0) * k + w.length;
+        return { kind: 'input', prompt: 'Quel est le code de « ' + w3 + ' » ?', html: '<div class="codes"><div><b>' + w1 + '</b><span>vaut</span><b>' + f(w1) + '</b></div><div><b>' + w2 + '</b><span>vaut</span><b>' + f(w2) + '</b></div><div><b>' + w3 + '</b><span>vaut</span><b class="qm">?</b></div></div>', answer: f(w3), rule: 'Mot chiffré', inputmode: 'numeric',
+          steps: ['Somme des rangs des lettres' + (k > 1 ? ', multipliée par ' + k : '') + ', plus le nombre de lettres.', w3 + ' : ' + w3.split('').map(pos).join(' + ') + ' = ' + w3.split('').reduce((s, c) => s + pos(c), 0) + ', soit ' + f(w3) + '.'], spot: 'Un mot qui devient un nombre : calcule la somme des rangs et mesure l’écart.' }; }
+    ]
+  };
+  L.register({ id: 'codes', group: 'Suites', name: 'Codes et chiffrement', blurb: 'Déduire la clé, puis l’appliquer.', target: [40, 60, 90], rules: codes, reflex: 'Écris les décalages lettre par lettre. Constants, alternés, croissants, miroir ou mot inversé.' });
+
+  /* ---------- Données chiffrées ---------- */
+  const CO = ['Alvéa','Borel','Cintra','Dorsal','Evian Tech','Fauve'];
+  function table(head, rows) { return '<div class="scroll"><table class="data"><thead><tr>' + head.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>'; }
+  function pnl(r) {
+    const names = r.shuffle(['Alvéa','Borel','Cintra','Dorsal','Ferrand','Mistral']).slice(0, 4);
+    const d = names.map(n => { const s1 = r.int(20, 90) * 10, s2 = Math.round(s1 * (1 + r.int(-12, 35) / 100)), m1 = r.int(8, 28), m2 = Math.max(5, m1 + r.int(-5, 7)); return { n, s1, s2, e1: Math.round(s1 * m1 / 100), e2: Math.round(s2 * m2 / 100), fte: r.int(8, 60) * 10 }; });
+    return { d, html: table(['Société (M€)', 'CA 2024', 'CA 2025', 'EBITDA 2024', 'EBITDA 2025', 'Effectif 2025'], d.map(x => [x.n, x.s1, x.s2, x.e1, x.e2, x.fte])) };
+  }
+  const dq = (html, prompt, v, unit, steps, rule, spot, dec = 1) => ({ kind: 'input', html, prompt: prompt + ' (en ' + unit + (dec ? ', 1 décimale' : '') + ')', answer: Math.round(v * 10 ** dec) / 10 ** dec, tol: dec ? 0.15 : 0.5, unit, steps: [...steps, 'Résultat : ' + fr(Math.round(v * 10 ** dec) / 10 ** dec) + ' ' + unit + '.'], rule, spot, inputmode: 'text' });
+  const data = {
+    1: [
+      r => { const t = pnl(r), x = r.pick(t.d), v = (x.s2 / x.s1 - 1) * 100; return dq(t.html, 'Croissance du CA de ' + x.n + ' entre 2024 et 2025 ?', v, '%', ['(' + x.s2 + ' / ' + x.s1 + ') − 1.'], 'Taux de variation', 'Variation = arrivée / départ − 1. Le dénominateur est toujours l’année de départ.'); },
+      r => { const t = pnl(r), x = r.pick(t.d), v = x.e2 / x.s2 * 100; return dq(t.html, 'Marge d’EBITDA de ' + x.n + ' en 2025 ?', v, '%', [x.e2 + ' / ' + x.s2 + '.'], 'Marge', 'Marge = résultat / chiffre d’affaires de la même année.'); },
+      r => { const t = pnl(r), x = r.pick(t.d), T = t.d.reduce((s, y) => s + y.s2, 0); return dq(t.html, 'Part de ' + x.n + ' dans le CA total 2025 des quatre sociétés ?', x.s2 / T * 100, '%', ['CA total 2025 : ' + T + ' M€.', x.s2 + ' / ' + T + '.'], 'Part de marché', 'Calcule le total une fois, puis la division.'); }
+    ],
+    2: [
+      r => { const t = pnl(r), x = r.pick(t.d), a = x.e1 / x.s1 * 100, b = x.e2 / x.s2 * 100; return dq(t.html, 'Évolution de la marge d’EBITDA de ' + x.n + ' entre 2024 et 2025 ? Mets le signe', b - a, 'points', ['Marge 2024 : ' + fr(a) + ' %. Marge 2025 : ' + fr(b) + ' %.', 'Différence en points, pas en pourcentage.'], 'Points de marge', 'Points = différence de deux taux. Pourcentage = rapport. Ne confonds pas.'); },
+      r => { const t = pnl(r), x = r.pick(t.d); return dq(t.html, 'CA 2025 par salarié de ' + x.n + ' ?', x.s2 * 1000 / x.fte, 'k€', [x.s2 + ' M€ / ' + x.fte + ' salariés = ' + x.s2 + ' 000 k€ / ' + x.fte + '.'], 'Ratio par tête', 'Convertis les unités avant de diviser.', 0); },
+      r => { const t = pnl(r), a = t.d.reduce((s, y) => s + y.e2, 0), b = t.d.reduce((s, y) => s + y.s2, 0); return dq(t.html, 'Marge d’EBITDA agrégée des quatre sociétés en 2025 ?', a / b * 100, '%', ['EBITDA total ' + a + ', CA total ' + b + '.', 'On divise les totaux ; on ne fait pas la moyenne des marges.'], 'Marge pondérée', 'Une moyenne de taux doit être pondérée par la base.'); }
+    ],
+    3: [
+      r => { const a = r.int(20, 90) * 10, g1 = r.int(4, 30), c = Math.round(a * (1 + g1/100) ** 2); const v = (Math.sqrt(c / a) - 1) * 100;
+        return dq(table(['Année', '2023', '2025'], [['CA (M€)', a, c]]), 'Taux de croissance annuel moyen (TCAM) 2023-2025 ?', v, '%', ['TCAM = (' + c + ' / ' + a + ')^(1/2) − 1.'], 'TCAM', 'Deux ans d’écart : racine carrée du multiple, puis −1. Ne divise pas la croissance totale par 2.'); },
+      r => { const base = r.int(20, 80) * 10, g1 = r.pick([20,25,40,60]), now = base * (1 + g1/100);
+        return dq(table(['Indicateur', 'Valeur'], [['CA 2025', now + ' M€'], ['Croissance vs 2024', '+' + g1 + ' %']]), 'Quel était le CA 2024 ?', base, 'M€', [now + ' / ' + (1 + g1/100) + '.'], 'Base avant hausse', 'On divise par (1 + taux). Retirer le même pourcentage donne un résultat faux.', 0); },
+      r => { const ebitda = r.int(20, 90), mult = r.int(14, 24) / 2, debt = r.int(10, 120), cash = r.int(5, 40);
+        return dq(table(['Indicateur', 'Valeur'], [['EBITDA', ebitda + ' M€'], ['Multiple VE / EBITDA', fr(mult) + 'x'], ['Dette brute', debt + ' M€'], ['Trésorerie', cash + ' M€']]), 'Valeur des capitaux propres ?', ebitda * mult - debt + cash, 'M€', ['VE = ' + ebitda + ' × ' + fr(mult) + ' = ' + fr(ebitda*mult) + '.', 'Equity = VE − dette + trésorerie.'], 'Pont VE → Equity', 'VE moins dette nette. La trésorerie s’ajoute.'); },
+      r => { const p = r.int(40, 90), v = r.int(10, 30), F = r.int(12, 60) * 100;
+        return dq(table(['Indicateur', 'Valeur'], [['Prix unitaire', p + ' €'], ['Coût variable unitaire', v + ' €'], ['Coûts fixes', F + ' k€']]), 'Point mort en milliers d’unités ?', F / (p - v), 'milliers d’unités', ['Marge unitaire : ' + (p - v) + ' €.', F + ' k€ / ' + (p - v) + ' €.'], 'Point mort', 'Point mort = coûts fixes / marge sur coût variable unitaire.'); }
+    ]
+  };
+  L.register({ id: 'data', group: 'Chiffres', name: 'Raisonnement numérique', blurb: 'Tableaux, marges, croissance. Calculatrice admise.', target: [60, 75, 90], rules: data, reflex: 'Lis la question avant le tableau. Repère unité, année, base. Estime l’ordre de grandeur avant de calculer.' });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Catégories visuelles, toutes en QCM à 4 propositions. */
+(function (g) {
+  const L = g.LAB, { mod, qcm } = L;
+  const svg = (body, label) => '<svg class="fig" viewBox="0 0 100 100" role="img" aria-label="' + (label || 'figure') + '">' + body + '</svg>';
+  const poly = (n, cx, cy, R, rot) => Array.from({ length: n }, (_, i) => { const a = (i / n * 360 + (rot || 0) - 90) * Math.PI / 180; return (cx + R * Math.cos(a)).toFixed(1) + ',' + (cy + R * Math.sin(a)).toFixed(1); }).join(' ');
+  const FILL = { vide: 'fill="none"', plein: 'fill="currentColor"', trame: 'fill="currentColor" fill-opacity=".32"' };
+  const FILLS = ['vide', 'trame', 'plein'];
+  const shape = (n, fill, cx = 50, cy = 50, R = 30, rot = 0) => {
+    const a = FILL[fill] + ' stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"';
+    if (n === 0) return '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R * .9) + '" ' + a + '/>';
+    return '<polygon points="' + poly(n, cx, cy, R, rot + (n === 4 ? 45 : 0)) + '" ' + a + '/>';
+  };
+  const arrow = (rot, fill) => '<g transform="rotate(' + mod(rot, 360) + ' 50 50)"><path d="M50 14 L72 42 H59 V84 H41 V42 H28 Z" ' + FILL[fill] + ' stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/></g>';
+  const dots = (n) => { const P = { 1:[[50,50]], 2:[[36,50],[64,50]], 3:[[50,34],[35,62],[65,62]], 4:[[36,36],[64,36],[36,64],[64,64]], 5:[[34,34],[66,34],[50,50],[34,66],[66,66]], 6:[[36,28],[64,28],[36,50],[64,50],[36,72],[64,72]], 7:[[34,28],[66,28],[34,50],[50,50],[66,50],[34,72],[66,72]], 8:[[28,28],[50,28],[72,28],[36,50],[64,50],[28,72],[50,72],[72,72]], 9:[[28,28],[50,28],[72,28],[28,50],[50,50],[72,50],[28,72],[50,72],[72,72]] };
+    return (P[n] || []).map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="7" fill="currentColor"/>').join(''); };
+  const series = cells => '<div class="figrow">' + cells.map(c => '<div class="cell">' + c + '</div>').join('') + '<div class="cell q">?</div></div>';
+
+  /* ---------- Séries de figures ---------- */
+  function sq(r, frames, bads, rule, steps, spot) {
+    const good = svg(frames[frames.length - 1]);
+    return Object.assign({ prompt: 'Quelle figure vient ensuite ?', html: series(frames.slice(0, -1).map(f => svg(f))), rule, steps, spot }, qcm(r, good, r.shuffle(bads.map(b => svg(b)))));
+  }
+  const range = n => Array.from({ length: n }, (_, i) => i);
+  const RING = [[0,0],[1,0],[2,0],[2,1],[2,2],[1,2],[0,2],[0,1]];
+  const board = marks => { let s = '<g stroke="currentColor" stroke-opacity=".28" fill="none" stroke-width="1.5">' + range(9).map(i => '<rect x="' + (8 + i%3*28) + '" y="' + (8 + (i/3|0)*28) + '" width="28" height="28"/>').join('') + '</g>';
+    marks.forEach(([p, kind]) => { const [c, rw] = p === 8 ? [1,1] : RING[mod(p, 8)], x = 22 + c*28, y = 22 + rw*28;
+      s += kind === 'dot' ? '<circle cx="' + x + '" cy="' + y + '" r="8" fill="currentColor"/>' : '<rect x="' + (x-10) + '" y="' + (y-10) + '" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3.5"/>'; });
+    return s; };
+  L.viz = { svg, poly, shape, arrow, dots, board, series, range, FILLS, FILL, RING };
+  const SP = 'Isole un seul attribut à la fois : position, rotation, nombre, remplissage, forme. Élimine les propositions qui violent le premier attribut résolu.';
+  const shapes = {
+    1: [
+      r => { const a = r.int(0,7)*45, d = r.pick([45,90,-45,-90]), f = r.pick(FILLS); const fr = range(5).map(i => arrow(a+i*d, f));
+        return sq(r, fr, [arrow(a+4*d+180, f), arrow(a+4*d+45, f), arrow(a+4*d-45, f), arrow(a+4*d+90, f)], 'Rotation régulière', ['La flèche tourne de ' + Math.abs(d) + '° ' + (d > 0 ? 'dans le sens horaire' : 'dans le sens antihoraire') + ' à chaque case.'], SP); },
+      r => { const a = r.int(1,3), f = r.pick(FILLS); const fr = range(5).map(i => dots(a+i)); const n = a+4;
+        return sq(r, fr, [dots(n-1), dots(n+1), dots(n-2), dots(n+2)], 'Comptage', ['Un point de plus à chaque case : ' + range(5).map(i => a+i).join(', ') + '.'], SP); },
+      r => { const o = r.int(0,2), n = r.pick([3,4,5,6]); const mk = (i, m = n) => shape(m, FILLS[mod(o+i, 3)]); const fr = range(5).map(i => mk(i));
+        return sq(r, fr, [mk(5), mk(3), mk(4, n === 6 ? 5 : n+1), mk(5, n === 3 ? 4 : n-1)], 'Cycle de remplissage', ['Le remplissage suit un cycle de 3 : vide, grisé, noir.', 'La forme ne change pas.'], SP); }
+    ],
+    2: [
+      r => { const a = r.int(0,7)*45, d = r.pick([45,90,135,-135]); const mk = (rot, i) => arrow(rot, i % 2 ? 'plein' : 'vide'); const fr = range(5).map(i => mk(a+i*d, i));
+        return sq(r, fr, [mk(a+4*d, 1), mk(a+4*d+180, 0), mk(a+4*d+180, 1), mk(a+4*d+90, 0), mk(a+4*d-45, 0)], 'Rotation + alternance', ['Rotation de ' + sg(d) + '° à chaque case.', 'Le remplissage alterne vide / noir.'], SP); },
+      r => { const a = r.int(0,7), d = r.pick([1,2,3,-1,-3]); const fr = range(5).map(i => board([[a+i*d,'dot']])); const p = a+4*d;
+        return sq(r, fr, [board([[p+1,'dot']]), board([[p-1,'dot']]), board([[p+4,'dot']]), board([[8,'dot']])], 'Déplacement sur grille', ['Le point avance de ' + Math.abs(d) + ' case(s) ' + (d > 0 ? 'dans le sens horaire' : 'dans le sens antihoraire') + ' sur le pourtour.'], 'Numérote les 8 cases du pourtour et traite la position comme une suite numérique.'); },
+      r => { const o = r.int(0,2), N = r.pick([[3,4,5,6,7],[8,7,6,5,4]]); const mk = (n, i) => shape(n, FILLS[mod(o+i,3)]); const fr = range(5).map(i => mk(N[i], i)); const n = N[4];
+        const alt = n === 7 ? 6 : 5; return sq(r, fr, [mk(n, 5), mk(alt, 4), mk(n, 6), mk(alt, 5), mk(0, 4)], 'Côtés + remplissage', ['Le nombre de côtés suit ' + N.join(', ') + '.', 'Le remplissage suit un cycle de 3.'], SP); }
+    ],
+    3: [
+      r => { const a = r.int(0,7), b = mod(a + r.int(2,5), 8), d = r.pick([1,2,3]), e = r.pick([-1,-2,-3]); const mk = (p, q) => board([[q,'sq'],[p,'dot']]); const fr = range(5).map(i => mk(a+i*d, b+i*e)); const p = a+4*d, q = b+4*e;
+        return sq(r, fr, [mk(p, q+1), mk(p+1, q), mk(q, p), mk(p, q-1), mk(p-1, q), mk(p+4, q)], 'Deux mobiles', ['Le point avance de ' + d + ' (sens horaire).', 'Le carré recule de ' + Math.abs(e) + ' (sens antihoraire).'], 'Suis un seul objet à travers toutes les cases avant de regarder l’autre.'); },
+      r => { const a = r.int(0,7)*45, d = r.pick([1,-1]); const rot = i => a + d*45*i*(i+1)/2; const mk = (x, f) => arrow(x, f); const fr = range(5).map(i => mk(rot(i), FILLS[i%3]));
+        return sq(r, fr, [mk(rot(4), FILLS[2]), mk(rot(4)+180, FILLS[1]), mk(rot(3)+d*135, FILLS[1]), mk(rot(4)+90, FILLS[1]), mk(rot(4)-90, FILLS[0])], 'Rotation accélérée', ['L’angle de rotation augmente : 45°, 90°, 135°, 180°.', 'Remplissage en cycle de 3.'], 'Quand la rotation paraît irrégulière, écris l’angle entre chaque paire de cases.'); },
+      r => { const n0 = r.pick([3,4]), c = r.int(1,2); const sides = [n0, n0+1, n0+2, n0+3, n0+4]; const mk = (n, k) => shape(n > 8 ? 0 : n, 'vide', 50, 50, 42) + '<g transform="translate(25 25) scale(.5)">' + dots(k) + '</g>'; const fr = range(5).map(i => mk(sides[i], c + (i % 2 ? 2 : 0) + (i>>1)));
+        const n = sides[4], k = c + 2; return sq(r, fr, [mk(n, k+1), mk(n, k+2), mk(n-1, k), mk(n, k-1), mk(n-1, k+2)], 'Côtés + points entrelacés', ['La forme gagne un côté à chaque case.', 'Les points : cases impaires ' + [c, c+1, c+2].join(', ') + ' ; cases paires ' + [c+2, c+3].join(', ') + '.'], SP); }
+    ]
+  };
+  const sg = L.sg;
+  L.register({ id: 'series', group: 'Formes', name: 'Séries de figures', blurb: 'Quelle image vient ensuite ?', target: [25, 40, 60], rules: shapes, reflex: SP });
+
+  /* ---------- Matrices ---------- */
+  const SEGS = [[18,18,82,18],[82,18,82,82],[82,82,18,82],[18,82,18,18],[18,18,82,82],[82,18,18,82],[50,18,50,82],[18,50,82,50]];
+  const lines = set => [...set].sort().map(i => { const [a,b,c,d] = SEGS[i]; return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>'; }).join('');
+  function mq(r, cells, bads, rule, steps, spot) {
+    return Object.assign({ prompt: 'Quelle figure complète la matrice ?', html: '<div class="matrix">' + cells.slice(0, 8).map(c => '<div class="cell">' + svg(c) + '</div>').join('') + '<div class="cell q">?</div></div>', rule, steps, spot },
+      qcm(r, svg(cells[8]), r.shuffle(bads.map(b => svg(b)))));
+  }
+  const MS = 'Lis ligne par ligne, puis colonne par colonne. Chaque attribut a généralement sa propre règle.';
+  const grid9 = f => range(9).map(i => f(i/3|0, i%3));
+  const latin = (r, rw, c, o, d) => mod(o + c + d * rw, 3);
+  function segMatrix(r, op) {
+    const rows = range(3).map(() => { for (;;) { const A = new Set(r.shuffle(range(8)).slice(0, r.int(3,4))), B = new Set(r.shuffle(range(8)).slice(0, r.int(3,4))); const C = op(A, B); if (C.size >= 2 && C.size <= 6 && [...A].some(x => B.has(x))) return [A, B, C]; } });
+    return rows;
+  }
+  const OPS = { union: (a, b) => new Set([...a, ...b]), xor: (a, b) => new Set([...a, ...b].filter(x => !(a.has(x) && b.has(x)))), inter: (a, b) => new Set([...a].filter(x => b.has(x))) };
+  function opQ(r, key, rule, text) {
+    const rows = segMatrix(r, OPS[key]); const [A, B, C] = rows[2];
+    const t = s => { const c = new Set(C); c.has(s) ? c.delete(s) : c.add(s); return c; };
+    const bads = [...Object.keys(OPS).filter(k => k !== key).map(k => OPS[k](A, B)), A, B, ...r.shuffle(range(8)).map(t)].filter(s => s.size);
+    return mq(r, rows.flat().map(lines), r.shuffle(bads.slice(0, 6)).map(lines), rule, [text, 'La règle se vérifie sur les lignes 1 et 2, puis s’applique à la ligne 3.'], 'Superpose mentalement les deux premières cases et note quels traits disparaissent, restent ou s’ajoutent.');
+  }
+  const matrices = {
+    1: [
+      r => { const S = r.shuffle([0,3,4,5,6]).slice(0,3), F = r.shuffle(FILLS); const mk = (a, b) => shape(S[a], F[b]);
+        return mq(r, grid9((rw, c) => mk(rw, c)), [mk(2,0), mk(2,1), mk(1,2), mk(0,2)], 'Forme par ligne, fond par colonne', ['Chaque ligne garde la même forme.', 'Chaque colonne garde le même remplissage.'], MS); },
+      r => { const s = r.shuffle([0,3,4,5,6])[0], o = r.int(1,2); const mk = n => '<g>' + dots(n) + '</g>';
+        return mq(r, grid9((rw, c) => mk(rw + c + o)), [mk(o+3), mk(o+5), mk(o+2), mk(o+6)], 'Comptage en matrice', ['Le nombre de points augmente de 1 vers la droite et de 1 vers le bas.'], MS); }
+    ],
+    2: [
+      r => { const S = r.shuffle([0,3,4,6]).slice(0,3), o = r.int(0,2), p = r.int(0,2); const mk = (a, b) => shape(S[a], FILLS[b]);
+        const cells = grid9((rw, c) => mk(latin(r, rw, c, o, 1), latin(r, rw, c, p, 2))); const a = latin(r,2,2,o,1), b = latin(r,2,2,p,2);
+        return mq(r, cells, [mk(a, mod(b+1,3)), mk(mod(a+1,3), b), mk(mod(a+2,3), b), mk(a, mod(b+2,3)), mk(mod(a+1,3), mod(b+1,3))], 'Distribution de trois valeurs', ['Chaque ligne et chaque colonne contient une fois chaque forme.', 'Même règle pour les remplissages, de façon indépendante.'], 'Cherche ce qui manque dans la dernière ligne, attribut par attribut : logique de sudoku.'); },
+      r => opQ(r, 'union', 'Superposition', 'La 3e case superpose tous les traits des deux premières.'),
+      r => { const a = r.int(0,7)*45, d = r.pick([45,90]), e = r.pick([90,135,180]); const mk = (x, f) => arrow(x, f);
+        const cells = grid9((rw, c) => mk(a + c*d + rw*e, FILLS[rw])); const x = a + 2*d + 2*e;
+        return mq(r, cells, [mk(x+180, FILLS[2]), mk(x+45, FILLS[2]), mk(x, FILLS[1]), mk(x-45, FILLS[2]), mk(x, FILLS[0])], 'Rotation en ligne et colonne', ['Vers la droite : +' + d + '°.', 'Vers le bas : +' + e + '°.', 'Un remplissage par ligne.'], MS); }
+    ],
+    3: [
+      r => opQ(r, 'xor', 'OU exclusif', 'Les traits communs aux deux premières cases disparaissent ; les autres restent.'),
+      r => opQ(r, 'inter', 'Intersection', 'Seuls les traits communs aux deux premières cases sont conservés.'),
+      r => { const S = r.shuffle([0,3,4,6]).slice(0,3), o = r.int(0,2); const mk = (s, n) => shape(S[s], 'vide', 50, 50, 44) + '<g transform="translate(25 25) scale(.5)">' + dots(n) + '</g>';
+        const base = [[1,2,3],[2,1,3],[1,3,4],[3,2,5],[2,3,5],[4,1,5]]; const rows = r.shuffle(base).slice(0,3);
+        const cells = grid9((rw, c) => mk(latin(r, rw, c, o, 2), rows[rw][c])); const s = latin(r,2,2,o,2), n = rows[2][2];
+        return mq(r, cells, [mk(s, n-1), mk(mod(s+1,3), n), mk(mod(s+2,3), n), mk(s, n+1), mk(mod(s+1,3), n-1)], 'Addition + distribution', ['Points : colonne 3 = colonne 1 + colonne 2.', 'Chaque forme apparaît une fois par ligne et par colonne.'], MS); }
+    ]
+  };
+  L.register({ id: 'matrices', group: 'Formes', name: 'Matrices', blurb: 'Grilles 3×3 façon matrices progressives.', target: [30, 50, 75], rules: matrices, reflex: MS });
+
+  /* ---------- Polyominos : rotation spatiale et intrus ---------- */
+  const norm = c => { const mx = Math.min(...c.map(p => p[0])), my = Math.min(...c.map(p => p[1])); return c.map(p => [p[0]-mx, p[1]-my]).sort((a, b) => a[0]-b[0] || a[1]-b[1]); };
+  const key = c => JSON.stringify(norm(c));
+  const rot = (c, k) => { let x = c; for (let i = 0; i < mod(k,4); i++) x = x.map(([a, b]) => [-b, a]); return norm(x); };
+  const mir = c => norm(c.map(([a, b]) => [-a, b]));
+  function chiral(r, n) {
+    for (;;) {
+      const c = [[0,0]];
+      while (c.length < n) { const [a, b] = r.pick(c), [dx, dy] = r.pick([[1,0],[-1,0],[0,1],[0,-1]]), p = [a+dx, b+dy]; if (!c.some(q => q[0] === p[0] && q[1] === p[1])) c.push(p); }
+      const rs = new Set([0,1,2,3].map(k => key(rot(c, k)))), w = Math.max(...norm(c).map(p => p[0])), h = Math.max(...norm(c).map(p => p[1]));
+      if (rs.size === 4 && !rs.has(key(mir(c))) && w < (n > 7 ? 5 : 4) && h < (n > 7 ? 5 : 4) && w > 0 && h > 0) return norm(c);
+    }
+  }
+  const draw = c => { const w = Math.max(...c.map(p => p[0])) + 1, h = Math.max(...c.map(p => p[1])) + 1, u = 19, ox = (100 - w*u)/2, oy = (100 - h*u)/2;
+    return svg(c.map(([x, y]) => '<rect x="' + (ox+x*u) + '" y="' + (oy+y*u) + '" width="' + u + '" height="' + u + '" fill="currentColor" fill-opacity=".82" stroke="var(--card)" stroke-width="2"/>').join('')); };
+  const moved = (r, c) => { const rs = new Set(); [c, mir(c)].forEach(s => [0,1,2,3].forEach(k => rs.add(key(rot(s,k)))));
+    for (;;) { const x = c.slice(); x.splice(r.int(0, x.length-1), 1); const [a, b] = r.pick(x), [dx, dy] = r.pick([[1,0],[-1,0],[0,1],[0,-1]]), p = [a+dx, b+dy];
+      if (x.some(q => q[0] === p[0] && q[1] === p[1])) continue; x.push(p);
+      const connected = (() => { const seen = [x[0]]; for (let i = 0; i < seen.length; i++) x.forEach(q => { if (!seen.includes(q) && Math.abs(q[0]-seen[i][0]) + Math.abs(q[1]-seen[i][1]) === 1) seen.push(q); }); return seen.length === x.length; })();
+      if (connected && !rs.has(key(x))) return norm(x); } };
+  const RS = 'Choisis un repère (la branche la plus longue) et décris le reste dans le sens horaire : « long, puis crochet à droite ». Un miroir inverse l’ordre.';
+  function spatialQ(n, mode) {
+    return r => { const s = chiral(r, n), good = rot(s, r.int(1,3)); const m = r.shuffle([0,1,2,3]).map(k => rot(mir(s), k));
+      const alt = mode === 'mirror' ? m : mode === 'mix' ? [m[0], rot(moved(r, s), r.int(0,3)), m[1]] : [rot(moved(r, s), r.int(0,3)), m[0], rot(moved(r, s), r.int(0,3)), m[1]];
+      return Object.assign({ prompt: 'Quelle proposition est la même pièce, simplement tournée ?', html: '<div class="figrow solo"><div class="cell">' + draw(s) + '</div></div>', rule: 'Rotation mentale', spot: RS,
+        steps: ['La bonne pièce s’obtient par rotation du modèle, sans retournement.', mode === 'mirror' ? 'Les trois autres sont des images miroir (retournées).' : 'Les autres sont soit retournées (miroir), soit modifiées d’un carré.'] }, qcm(r, draw(good), alt.map(draw))); };
+  }
+  L.register({ id: 'spatial', group: 'Formes', name: 'Rotation spatiale', blurb: 'Reconnaître une pièce tournée parmi des pièges.', target: [25, 35, 50], rules: { 1: [spatialQ(5, 'mirror')], 2: [spatialQ(6, 'mix')], 3: [spatialQ(7, 'hard')] }, reflex: RS });
+
+  Object.assign(L.viz, { lines, chiral, rot, mir, key, norm, moved, draw });
+
+  /* ---------- Intrus ---------- */
+  function odd(r, good, others, rule, steps, spot) {
+    return Object.assign({ prompt: 'Quelle figure est l’intrus ?', html: '', rule, steps, spot }, qcm(r, good, others));
+  }
+  const mirrorOdd = n => r => { const s = chiral(r, n), ks = r.shuffle([0,1,2,3]); return odd(r, draw(rot(mir(s), r.int(0,3))), ks.slice(0,3).map(k => draw(rot(s, k))), 'Intrus miroir', ['Trois figures sont la même pièce tournée.', 'L’intrus est son image dans un miroir : aucune rotation ne le superpose aux autres.'], RS); };
+  const nest = (o, i, fo) => svg(shape(o, 'vide', 50, 50, 42) + shape(i, fo, 50, 50, 17));
+  const intrus = {
+    1: [
+      r => { const S = r.shuffle([0,3,4,5,6]), F = r.shuffle(FILLS); const others = [0,1,2].map(i => nest(S[i], S[i], F[i])); const bad = nest(S[3], S[4], r.pick(FILLS));
+        return odd(r, bad, others, 'Forme intérieure ≠ extérieure', ['Dans trois figures, la forme intérieure reproduit la forme extérieure.', 'L’intrus associe deux formes différentes.'], 'Cherche la propriété commune à trois figures. Le remplissage est ici un leurre.'); },
+      mirrorOdd(5)
+    ],
+    2: [
+      r => { const S = r.shuffle([3,4,5,6]); const mk = (n, k) => svg(shape(n, 'vide', 50, 50, 46) + '<g transform="translate(22.5 22.5) scale(.55)">' + dots(k) + '</g>'); const bad = S[3];
+        return odd(r, mk(bad, bad === 3 ? 4 : bad - 1), S.slice(0,3).map(n => mk(n, n)), 'Points = côtés', ['Trois figures ont autant de points que de côtés.', 'L’intrus ne respecte pas cette égalité.'], 'Compte tout : côtés, points, angles. La règle relie souvent deux comptages.'); },
+      mirrorOdd(6)
+    ],
+    3: [
+      r => { const S = r.shuffle([3,4,5,6]); const mk = (n, k) => svg(shape(n, 'vide', 50, 50, 46) + '<g transform="translate(22.5 22.5) scale(.55)">' + dots(k) + '</g>'); const last = S[3];
+        return odd(r, mk(last, last + 3), S.slice(0,3).map(n => mk(n, n + 2)), 'Points = côtés + 2', ['Dans trois figures, nombre de points = nombre de côtés + 2.', 'L’intrus a côtés + 3.'], 'Si l’égalité échoue partout, calcule la différence points − côtés.'); },
+      mirrorOdd(7)
+    ]
+  };
+  L.register({ id: 'intrus', group: 'Formes', name: 'Intrus', blurb: 'Trois figures partagent une règle, pas la quatrième.', target: [25, 35, 50], rules: intrus, reflex: 'Nomme la propriété partagée par trois figures : comptage, symétrie, orientation, inclusion.' });
+
+  /* ---------- Analogies visuelles ---------- */
+  function ana(r, a, b, c, d, bads, rule, steps) {
+    return Object.assign({ prompt: 'A est à B ce que C est à…', html: '<div class="figrow analogy"><div class="cell">' + a + '</div><i>est à</i><div class="cell">' + b + '</div><i>comme</i><div class="cell">' + c + '</div><i>est à</i><div class="cell q">?</div></div>', rule, steps, spot: 'Formule la transformation A → B en une phrase, puis applique-la à C sans regarder les propositions.' }, qcm(r, d, r.shuffle(bads)));
+  }
+  const inv = f => f === 'vide' ? 'plein' : f === 'plein' ? 'vide' : 'trame';
+  const analogies = {
+    1: [
+      r => { const [s, t] = r.shuffle([0,3,4,5,6]); const m = (n, f) => svg(shape(n, f)); return ana(r, m(s,'vide'), m(s,'plein'), m(t,'vide'), m(t,'plein'), [m(t,'vide'), m(s,'plein'), m(t,'trame'), m(s,'vide')], 'Changement de fond', ['La forme reste, le fond passe de vide à noir.']); },
+      r => { const x = r.int(0,7)*45, y = x + r.pick([90,135,180,-135]), d = r.pick([90,-90,180]); const m = a => svg(arrow(a, 'plein')); return ana(r, m(x), m(x+d), m(y), m(y+d), [m(y+d+180), m(y+d+45), m(y+d-45), m(y+d+90)], 'Rotation', ['La transformation est une rotation de ' + Math.abs(d) + '°' + (Math.abs(d) < 180 ? (d > 0 ? ' horaire' : ' antihoraire') : '') + '.']); }
+    ],
+    2: [
+      r => { const [s, t] = r.shuffle([3,4,5]), f = r.pick(['vide','plein']); const m = (n, ff) => svg(shape(n, ff)); return ana(r, m(s,f), m(s+1,inv(f)), m(t,f), m(t+1,inv(f)), [m(t+1,f), m(t,inv(f)), m(t+2,inv(f)), m(t-1 < 3 ? 0 : t-1, inv(f))], 'Un côté de plus + inversion', ['La forme gagne un côté.', 'Le fond s’inverse.']); },
+      r => { const x = r.int(0,7)*45, y = x + r.pick([45,135,-90]), d = r.pick([45,135,-90]); const m = (a, f) => svg(arrow(a, f)); return ana(r, m(x,'vide'), m(x+d,'plein'), m(y,'plein'), m(y+d,'vide'), [m(y+d,'plein'), m(y-d,'vide'), m(y+d+180,'vide'), m(y+d+45,'vide'), m(y-d,'plein')], 'Rotation + inversion', ['Rotation de ' + L.sg(d) + '°.', 'Le fond s’inverse.']); }
+    ],
+    3: [
+      r => { const [o, i, p, q] = r.shuffle([0,3,4,5,6]); const m = (a, b, f) => nest(a, b, f); return ana(r, m(o,i,'plein'), m(i,o,'vide'), m(p,q,'plein'), m(q,p,'vide'), [m(p,q,'vide'), m(q,p,'plein'), m(p,p,'vide'), m(q,q,'vide')], 'Échange intérieur / extérieur', ['La forme intérieure et la forme extérieure s’échangent.', 'La forme centrale passe de noire à vide.']); },
+      r => { const s = chiral(r, 5), t = chiral(r, 6), k = r.int(1,3); return ana(r, draw(s), draw(rot(mir(s), k)), draw(t), draw(rot(mir(t), k)), [draw(rot(t, k)), draw(rot(mir(t), k+1)), draw(rot(mir(t), k+2)), draw(rot(mir(t), k+3))], 'Miroir puis rotation', ['La pièce est retournée en miroir (gauche/droite).', 'Puis tournée de ' + k*90 + '° dans le sens horaire.']); }
+    ]
+  };
+  L.register({ id: 'analogies', group: 'Formes', name: 'Analogies visuelles', blurb: 'Reproduire une transformation.', target: [20, 35, 55], rules: analogies, reflex: 'Décompose la transformation : forme, fond, orientation, miroir.' });
+
+  /* ---------- Grilles déductives ---------- */
+  const SYM = [shape(0,'plein'), shape(3,'plein'), shape(4,'plein'), '<path d="M38 18h24v20h20v24H62v20H38V62H18V38h20z" fill="currentColor"/>', shape(0,'vide'), shape(3,'vide')];
+  function deductible(g, n, tr, tc) {
+    const x = g.map(r => r.slice());
+    const cand = (i, j) => range(n).filter(v => !x[i].includes(v) && !x.some(row => row[j] === v));
+    for (let guard = 0; guard < 60; guard++) {
+      if (x[tr][tc] !== null) return true;
+      let moved = false;
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (x[i][j] === null) { const c = cand(i, j); if (c.length === 1) { x[i][j] = c[0]; moved = true; } }
+      for (let v = 0; v < n; v++) for (let i = 0; i < n; i++) {
+        if (!x[i].includes(v)) { const s = range(n).filter(j => x[i][j] === null && cand(i, j).includes(v)); if (s.length === 1) { x[i][s[0]] = v; moved = true; } }
+        if (!x.some(row => row[i] === v)) { const s = range(n).filter(k => x[k][i] === null && cand(k, i).includes(v)); if (s.length === 1) { x[s[0]][i] = v; moved = true; } }
+      }
+      if (!moved) return x[tr][tc] !== null;
+    }
+    return false;
+  }
+  const NAMES = ['disque noir','triangle noir','carré noir','croix','anneau','triangle vide'];
+  /* Chaîne de déductions la plus courte trouvée jusqu'à la case « ? ». */
+  function chain(p, n, tr, tc) {
+    const cand = (x, i, j) => range(n).filter(v => !x[i].includes(v) && !x.some(row => row[j] === v));
+    const forced = (x, [i, j, v, why]) => x[i][j] === null && cand(x, i, j).includes(v) && (
+      why === 'seul' ? cand(x, i, j).length === 1 :
+      why === 'ligne' ? range(n).filter(k => x[i][k] === null && cand(x, i, k).includes(v)).length === 1 :
+      range(n).filter(k => x[k][j] === null && cand(x, k, j).includes(v)).length === 1);
+    const next = x => { for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (x[i][j] === null) for (const v of cand(x, i, j)) for (const why of ['seul','ligne','colonne']) if (forced(x, [i, j, v, why])) return [i, j, v, why]; };
+    const x = p.map(a => a.slice()), moves = [];
+    while (x[tr][tc] === null) { const m = next(x); if (!m) return []; moves.push(m); x[m[0]][m[1]] = m[2]; }
+    const works = list => { const y = p.map(a => a.slice()); for (const m of list) { if (!forced(y, m)) return false; y[m[0]][m[1]] = m[2]; } return y[tr][tc] !== null; };
+    let best = moves;
+    for (let k = best.length - 2; k >= 0; k--) { const t = best.filter((_, i) => i !== k); if (works(t)) best = t; k = Math.min(k, best.length - 1); }
+    return best.map(([i, j, v, why]) => 'Ligne ' + (i+1) + ', colonne ' + (j+1) + (i === tr && j === tc ? ' (la case « ? »)' : '') + ' : ' + NAMES[v] + ', car ' + (why === 'seul' ? 'tous les autres symboles sont déjà dans sa ligne ou sa colonne' : 'c’est la seule place possible pour lui dans cette ' + why) + '.');
+  }
+  const latinQ = (n, keep) => r => {
+    const perm = r.shuffle(range(n)), rs = r.shuffle(range(n)), cs = r.shuffle(range(n));
+    const full = range(n).map(i => range(n).map(j => perm[(rs[i] + cs[j]) % n]));
+    const tr = r.int(0,n-1), tc = r.int(0,n-1), p = full.map(x => x.slice()); p[tr][tc] = null; let filled = n*n - 1;
+    for (const k of r.shuffle(range(n*n))) { if (filled <= keep) break; const i = k/n|0, j = k%n; if (p[i][j] === null) continue; const old = p[i][j]; p[i][j] = null; if (deductible(p, n, tr, tc)) filled--; else p[i][j] = old; }
+    const ans = full[tr][tc];
+    const html = '<div class="latin n' + n + '">' + range(n*n).map(k => { const i = k/n|0, j = k%n; return i === tr && j === tc ? '<div class="cell q">?</div>' : '<div class="cell">' + (p[i][j] === null ? '' : svg(SYM[p[i][j]])) + '</div>'; }).join('') + '</div>';
+    return Object.assign({ prompt: 'Chaque symbole apparaît une seule fois par ligne et par colonne. Que vaut « ? »', html, rule: 'Carré latin n°' + n, spot: 'Commence par la ligne ou la colonne la plus remplie. Si la case « ? » garde deux options, résous d’abord une voisine.',
+      steps: chain(p, n, tr, tc) },
+      qcm(r, svg(SYM[ans]), r.shuffle(range(n).filter(v => v !== ans)).map(v => svg(SYM[v]))));
+  };
+  L.register({ id: 'latin', group: 'Déduction', name: 'Grilles déductives', blurb: 'Mini-sudokus de symboles (type scales lst).', target: [20, 35, 60], rules: { 1: [latinQ(4, 9)], 2: [latinQ(4, 6)], 3: [latinQ(5, 9)] }, reflex: 'Élimination ligne + colonne, puis case forcée voisine.' });
+
+  /* ---------- Opérateurs de permutation ---------- */
+  const OPSYM = [shape(0,'plein'), shape(3,'plein'), shape(4,'plein'), shape(0,'vide')];
+  L.viz.latinQ = (n, k) => latinQ(n, k);
+  const apply = (code, arr) => code.split('').map(d => arr[+d - 1]);
+  const undo = (code, arr) => { const o = []; code.split('').forEach((d, i) => o[+d - 1] = arr[i]); return o; };
+  const words = a => a.map(v => ['disque noir','triangle','carré','anneau'][v]).join(', ');
+  const row = a => '<div class="oprow">' + a.map(v => '<div class="cell sm">' + svg(OPSYM[v]) + '</div>').join('') + '</div>';
+  const PERMS = (() => { const o = []; const f = (p, rest) => rest.length ? rest.split('').forEach(c => f(p + c, rest.replace(c, ''))) : o.push(p); f('', '1234'); return o.filter(p => p !== '1234'); })();
+  const switchQ = k => r => {
+    const start = r.shuffle([0,1,2,3]), codes = range(k).map(() => r.pick(PERMS)), hide = r.int(0, k-1);
+    let cur = start; codes.forEach(c => cur = apply(c, cur));
+    const before = codes.slice(0, hide).reduce((a, c) => apply(c, a), start), after = codes.slice(hide + 1).reduceRight((a, c) => undo(c, a), cur);
+    const bads = r.shuffle(PERMS.filter(p => p !== codes[hide])).sort((a, b) => dist(a, codes[hide]) - dist(b, codes[hide])).slice(0, 8);
+    function dist(a, b) { return a.split('').filter((c, i) => c !== b[i]).length; }
+    const box = (c, i) => '<div class="op' + (i === hide ? ' q' : '') + '">' + (i === hide ? '?' : c) + '</div>';
+    return Object.assign({ prompt: 'Quel code remplace « ? » ? Le chiffre en position n indique quelle position d’entrée vient en n.', html: '<div class="switch">' + row(start) + codes.map(box).join('') + row(cur) + '</div>',
+      rule: k === 1 ? 'Permutation simple' : 'Permutations enchaînées (' + k + ')',
+      steps: ['Juste avant « ? »' + (hide ? ' (après les codes du dessus)' : '') + ' : ' + words(before) + '.', 'Juste après « ? »' + (hide < k - 1 ? ' (en remontant les codes du dessous)' : '') + ' : ' + words(after) + '.', 'Pour chaque symbole d’après, on note sa position avant : ' + after.map(v => before.indexOf(v) + 1).join(', ') + '. Le code est ' + codes[hide] + '.'],
+      spot: 'Suis un seul symbole à la fois. Dès le premier chiffre, tu élimines souvent deux propositions.' }, qcm(r, codes[hide], bads));
+  };
+  L.viz.switchQ = switchQ;
+  L.register({ id: 'switch', group: 'Déduction', name: 'Opérateurs (switch)', blurb: 'Retrouver le code qui permute des symboles.', target: [20, 40, 60], rules: { 1: [switchQ(1)], 2: [switchQ(2)], 3: [switchQ(3)] }, reflex: 'Entrée → connu → inconnu ← connu ← sortie. Un symbole à la fois.' });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Déduction, compréhension verbale et énigmes chiffrées. */
+(function (g) {
+  const L = g.LAB, { qcm } = L;
+
+  /* ---------- Déduction : classements générés + syllogismes ---------- */
+  const NAMES = ['Alice','Bruno','Chloé','David','Emma','Farid','Gina','Hugo','Inès','Jules'];
+  const rank = (n, jumble) => r => {
+    const who = r.shuffle(NAMES).slice(0, n); // ordre réel : du plus rapide au plus lent
+    let st = who.slice(0, -1).map((w, i) => r() < .5 ? w + ' a terminé avant ' + who[i+1] + '.' : who[i+1] + ' a terminé après ' + w + '.');
+    if (jumble) st = r.shuffle(st);
+    const k = r.int(1, n-2), lab = (k+1) + 'e';
+    return Object.assign({ prompt: 'Qui est arrivé en ' + lab + ' position ?', html: '<ul class="facts">' + st.map(s => '<li>' + s + '</li>').join('') + '</ul>', rule: 'Classement par relations',
+      steps: ['On chaîne les relations deux à deux.', 'Ordre complet : ' + who.join(' > ') + '.', 'La ' + lab + ' place revient à ' + who[k] + '.'], spot: 'Écris la chaîne au brouillon. Commence par la personne qui n’est précédée par personne.' }, qcm(r, who[k], r.shuffle(who.filter(w => w !== who[k]))));
+  };
+  const S = (level, text, q, good, bads, why, rule) => ({ level, text, q, good, bads, why, rule });
+  const NONE = 'Aucune conclusion certaine';
+  const syl = [
+    S(1,['Tous les analystes sont rigoureux.','Léa est analyste.'],'Que peut-on conclure ?','Léa est rigoureuse',['Toutes les personnes rigoureuses sont analystes','Léa n’est pas rigoureuse',NONE],'Léa appartient à l’ensemble des analystes, inclus dans celui des personnes rigoureuses.','Inclusion'),
+    S(1,['Aucun reptile n’a de plumes.','Le gecko est un reptile.'],'Que peut-on conclure ?','Le gecko n’a pas de plumes',['Tout animal sans plumes est un reptile','Le gecko a des plumes',NONE],'Les deux ensembles sont disjoints.','Exclusion'),
+    S(1,['S’il pleut, le match est annulé.','Le match n’est pas annulé.'],'Que peut-on conclure ?','Il ne pleut pas',['Il pleut','Le match est reporté',NONE],'Contraposée : si A alors B équivaut à si non B alors non A.','Contraposée'),
+    S(1,['S’il pleut, le match est annulé.','Le match est annulé.'],'Que peut-on conclure ?',NONE,['Il pleut','Il ne pleut pas','Le match aura lieu demain'],'Le match peut être annulé pour une autre raison. Affirmer le conséquent est une erreur.','Réciproque abusive'),
+    S(1,['Tous les Blips sont des Zorgs.','Tous les Zorgs sont verts.'],'Qu’est-ce qui est forcément vrai ?','Tous les Blips sont verts',['Tout ce qui est vert est un Blip','Tous les Zorgs sont des Blips','Aucun Blip n’est vert'],'Transitivité des inclusions.','Transitivité'),
+    S(2,['Certains cadres parlent japonais.','Toutes les personnes qui parlent japonais ont vécu à Osaka.'],'Qu’est-ce qui est forcément vrai ?','Certains cadres ont vécu à Osaka',['Tous les cadres ont vécu à Osaka','Toutes les personnes ayant vécu à Osaka sont cadres','Aucun cadre n’a vécu à Osaka'],'Les cadres japonophones existent et ont tous vécu à Osaka.','Quantificateur « certains »'),
+    S(2,['Tous les fonds A investissent en santé.','Certains investisseurs en santé sont français.'],'Que peut-on conclure sur les fonds A ?',NONE,['Certains fonds A sont français','Tous les fonds A sont français','Aucun fonds A n’est français'],'Les Français du secteur santé ne sont pas forcément des fonds A.','Terme moyen non distribué'),
+    S(2,['Aucun stagiaire ne signe les contrats.','Certains juristes signent les contrats.'],'Qu’est-ce qui est forcément vrai ?','Certains juristes ne sont pas stagiaires',['Aucun juriste n’est stagiaire','Certains stagiaires sont juristes','Tous les signataires sont juristes'],'Les juristes signataires ne peuvent pas être stagiaires.','Exclusion partielle'),
+    S(2,['Une cible n’est retenue que si sa marge dépasse 20 %.','La société K a une marge de 25 %.'],'Que peut-on conclure ?',NONE,['K est retenue','K est rejetée','Toutes les cibles à 25 % sont retenues'],'« Que si » pose une condition nécessaire, pas suffisante.','Condition nécessaire'),
+    S(2,['Si le deal signe, la prime est versée.','Si la prime est versée, Marc part en voyage.','Marc ne part pas en voyage.'],'Qu’est-ce qui est forcément vrai ?','Le deal n’a pas signé',['La prime a été versée','Le deal a signé','Marc a refusé la prime'],'Double contraposée : pas de voyage, donc pas de prime, donc pas de signature.','Chaîne de contraposées'),
+    S(3,['Exactement une des trois affirmations est vraie.','Coffre 1 : « l’or est ici ». Coffre 2 : « l’or n’est pas ici ». Coffre 3 : « l’or n’est pas dans le coffre 1 ».'],'Où est l’or ?','Dans le coffre 2',['Dans le coffre 1','Dans le coffre 3','Impossible à savoir'],'Les phrases 1 et 3 sont contradictoires : l’une est vraie. La phrase 2 est donc fausse : l’or est dans le coffre 2.','Vérité unique'),
+    S(3,['Quatre cartes montrent : A, K, 4, 7. Chaque carte a une lettre d’un côté et un chiffre de l’autre.','Règle : si une carte a une voyelle, son autre face est un chiffre pair.'],'Quelles cartes faut-il retourner pour tester la règle ?','A et 7',['A et 4','A seulement','A, 4 et 7'],'A peut cacher un impair ; 7 peut cacher une voyelle. La face de 4 ne peut pas violer la règle.','Tâche de sélection'),
+    S(3,['Anne dit : « Bob ment. » Bob dit : « Carl ment. » Carl dit : « Anne et Bob mentent. »'],'Qui dit la vérité ?','Bob seulement',['Anne seulement','Carl seulement','Anne et Carl'],'Si Carl dit vrai, Anne et Bob mentent, mais alors « Bob ment » d’Anne serait vrai : contradiction. Carl ment, donc Bob dit vrai et Anne ment.','Menteurs'),
+    S(3,['Dans une équipe, tous ceux qui font de la valorisation font aussi de la modélisation.','Certains qui font de la modélisation font de la due diligence.','Aucun de ceux qui font de la due diligence ne fait de la valorisation.'],'Qu’est-ce qui est forcément vrai ?','Certains modélisateurs ne font pas de valorisation',['Certains valorisateurs font de la due diligence','Tous les modélisateurs font de la valorisation','Aucun modélisateur ne fait de valorisation'],'Les modélisateurs en due diligence ne font pas de valorisation.','Syllogisme triple')
+  ];
+  const sylQ = items => r => { const it = r.pick(items); return Object.assign({ prompt: it.q, html: '<ul class="facts">' + it.text.map(t => '<li>' + t + '</li>').join('') + '</ul>', rule: it.rule, steps: [it.why], spot: 'Dessine les ensembles. Ne garde que ce qui est vrai dans tous les schémas possibles.' }, qcm(r, it.good, it.bads)); };
+  L.register({ id: 'deduction', group: 'Déduction', name: 'Logique déductive', blurb: 'Classements, syllogismes, conditions.', target: [35, 55, 80],
+    items: [1,2,3].flatMap(lv => { const own = syl.filter(s => s.level === lv); return [...own.map(s => ({ level: lv, syl: s })), ...Array.from({ length: 12 }, () => ({ level: lv, gen: rank(lv === 1 ? 4 : lv === 2 ? 5 : 6, lv > 1) }))]; }),
+    make: (it, r) => it.syl ? sylQ([it.syl])(r) : it.gen(r),
+    reflex: 'Condition → contraposée. « Certains » ne permet pas de généraliser. En cas de doute, cherche un contre-exemple.' });
+
+  /* ---------- Verbal : vrai / faux / impossible à dire ---------- */
+  const V = (level, text, claim, a, why) => ({ level, text, claim, a, why });
+  const T1 = 'En 2025, le chiffre d’affaires de la société Orlane a progressé de 8 %, porté par l’Asie. L’Europe, premier marché du groupe, est restée stable. La direction prévoit d’ouvrir un site logistique en 2027.';
+  const T2 = 'Un fonds d’investissement détient 60 % d’une PME industrielle depuis quatre ans. Les fondateurs conservent le solde. Une cession est envisagée, mais aucun mandat n’a encore été confié à une banque conseil.';
+  const T3 = 'Le télétravail s’est généralisé dans de nombreux cabinets. Certaines études internes signalent un gain de temps de trajet, tandis que des managers rapportent des difficultés à former les nouveaux arrivants.';
+  const T4 = 'Le marché des aimants permanents dépend fortement d’un petit nombre de pays producteurs. Le recyclage pourrait couvrir une partie de la demande, à condition que la collecte des produits en fin de vie progresse.';
+  const T5 = 'Toute acquisition supérieure à 50 millions d’euros doit être approuvée par le conseil. En mars, le conseil a rejeté un projet d’acquisition. Deux autres projets, chacun inférieur à ce seuil, ont été conclus par la direction.';
+  const T6 = 'La marge brute d’un distributeur est passée de 31 % à 34 % en un an. Sur la même période, ses charges fixes ont augmenté et son résultat net a reculé.';
+  const verb = [
+    V(1,T1,'L’Europe est le premier marché d’Orlane.',0,'Écrit explicitement : « L’Europe, premier marché du groupe ».'),
+    V(1,T1,'Le chiffre d’affaires d’Orlane a reculé en 2025.',1,'Le texte indique une progression de 8 %.'),
+    V(1,T1,'Le futur site logistique sera situé en Asie.',2,'Aucun lieu n’est donné.'),
+    V(1,T2,'Les fondateurs détiennent 40 % de la PME.',0,'« Le solde » après 60 % vaut 40 %.'),
+    V(1,T2,'Une banque conseil a été mandatée.',1,'Aucun mandat n’a été confié.'),
+    V(1,T2,'La cession dégagera une plus-value.',2,'Aucune donnée sur le prix.'),
+    V(2,T3,'Le télétravail réduit la productivité des cabinets.',2,'Des difficultés de formation sont citées, la productivité n’est pas mesurée.'),
+    V(2,T3,'Certains managers jugent la formation des nouveaux plus difficile.',0,'Reformulation directe.'),
+    V(2,T3,'Aucun cabinet n’a observé de bénéfice au télétravail.',1,'Un gain de temps de trajet est signalé.'),
+    V(2,T4,'Le recyclage suffira à couvrir toute la demande d’aimants.',1,'Il ne couvrirait qu’« une partie » de la demande.'),
+    V(2,T4,'Une meilleure collecte est nécessaire pour que le recyclage joue ce rôle.',0,'« À condition que la collecte progresse ».'),
+    V(2,T4,'Le prix des aimants va augmenter.',2,'Le prix n’est pas évoqué.'),
+    V(3,T5,'Le projet rejeté en mars dépassait 50 millions d’euros.',2,'Le conseil peut avoir examiné un projet sous le seuil. L’obligation ne va que dans un sens.'),
+    V(3,T5,'La direction a pu conclure des acquisitions sans que le texte exige l’accord du conseil.',0,'Les deux projets étaient sous le seuil d’approbation obligatoire.'),
+    V(3,T5,'Une acquisition de 80 millions peut être conclue sans accord du conseil.',1,'Au-delà de 50 millions, l’approbation est obligatoire.'),
+    V(3,T6,'La hausse de la marge brute n’a pas empêché la baisse du résultat net.',0,'Les deux faits sont rapportés sur la même période.'),
+    V(3,T6,'Le chiffre d’affaires du distributeur a augmenté.',2,'Une marge en pourcentage ne dit rien du volume des ventes.'),
+    V(3,T6,'La marge brute a progressé de 3 %.',1,'Elle a progressé de 3 points, soit environ 9,7 % en relatif.')
+  ];
+  const VF = ['Vrai', 'Faux', 'Impossible à dire'];
+  L.register({ id: 'verbal', group: 'Verbal', name: 'Vrai, faux, on ne sait pas', blurb: 'Compréhension critique de texte (format SHL).', target: [45, 55, 65], items: verb,
+    make: it => ({ kind: 'qcm', prompt: it.claim, html: '<p class="passage">' + it.text + '</p>', choices: VF, correct: it.a, rule: 'Réponse : ' + VF[it.a], steps: [it.why], spot: 'Juge uniquement à partir du texte. Tes connaissances et le « probablement » ne comptent pas.' }),
+    reflex: 'Vrai = prouvé par le texte. Faux = contredit. Sinon : impossible à dire.' });
+
+  /* ---------- Énigmes chiffrées ---------- */
+  const E = (level, text, answer, why, rule) => ({ level, text, answer, why, rule });
+  const eni = [
+    E(1,'Un stylo et un cahier coûtent 1,10 € au total. Le cahier coûte 1 € de plus que le stylo. Combien coûte le stylo, en centimes ?',5,'s + (s + 100) = 110, donc s = 5.','Piège intuitif'),
+    E(1,'5 machines fabriquent 5 pièces en 5 minutes. Combien de minutes faut-il à 100 machines pour 100 pièces ?',5,'Chaque machine produit 1 pièce en 5 minutes.','Proportionnalité'),
+    E(1,'Des nénuphars doublent de surface chaque jour et couvrent l’étang en 48 jours. En combien de jours couvrent-ils la moitié ?',47,'La veille du dernier jour, la surface était deux fois plus petite.','Croissance exponentielle'),
+    E(1,'Dans une course, tu doubles le deuxième. Quelle est ta position ?',2,'Tu prends sa place : deuxième.','Lecture attentive'),
+    E(1,'Un article à 80 € augmente de 25 % puis baisse de 20 %. Prix final en euros ?',80,'80 × 1,25 × 0,8 = 80.','Pourcentages successifs'),
+    E(1,'3 consultants traitent 12 dossiers en 4 jours. Combien de dossiers 6 consultants traitent-ils en 8 jours ?',48,'Productivité : 1 dossier par consultant et par jour. 6 × 8 = 48.','Règle de trois'),
+    E(1,'10 personnes se serrent toutes la main une fois. Combien de poignées de main ?',45,'10 × 9 / 2.','Combinaisons'),
+    E(1,'Un escargot monte 3 m le jour et glisse de 2 m la nuit. Au bout de combien de jours sort-il d’un puits de 10 m ?',8,'Après 7 jours et nuits il est à 7 m ; le 8e jour il atteint 10 m.','Effet de bord'),
+    E(2,'Un trajet aller se fait à 60 km/h, le retour à 40 km/h. Vitesse moyenne sur l’aller-retour, en km/h ?',48,'Moyenne harmonique : 2 × 60 × 40 / 100.','Vitesse moyenne'),
+    E(2,'A repeint une salle en 6 h, B en 3 h. Combien d’heures à deux ?',2,'1/6 + 1/3 = 1/2 salle par heure.','Débits'),
+    E(2,'Quel est le plus petit angle, en degrés, entre les aiguilles à 3 h 15 ?',7.5,'L’aiguille des heures a avancé de 7,5° au-delà du 3.','Horloge'),
+    E(2,'La moyenne de 5 notes est 12. On retire une note et la moyenne passe à 11. Quelle note a été retirée ?',16,'60 − 44 = 16.','Moyennes'),
+    E(2,'Combien de fois le chiffre 7 apparaît-il en écrivant les nombres de 1 à 100 ?',20,'10 fois en unités, 10 fois en dizaines.','Dénombrement'),
+    E(2,'Un père a 4 fois l’âge de son fils. Dans 20 ans il en aura le double. Âge actuel du fils ?',10,'4x + 20 = 2(x + 20).','Mise en équation'),
+    E(2,'Une valeur perd 50 %. De combien de pour cent doit-elle remonter pour revenir au départ ?',100,'De 50 à 100 : doublement.','Asymétrie des variations'),
+    E(2,'Un tournoi à élimination directe réunit 128 joueurs. Combien de matchs au total ?',127,'Chaque match élimine un joueur ; il faut en éliminer 127.','Raisonnement inverse'),
+    E(3,'Un train de 200 m roulant à 72 km/h traverse un tunnel de 600 m. Durée en secondes entre l’entrée de la tête et la sortie de la queue ?',40,'800 m à 20 m/s.','Distance totale'),
+    E(3,'On lance deux dés. Probabilité d’obtenir une somme de 7 (réponds en fraction) ?',1/6,'6 cas favorables sur 36.','Probabilités'),
+    E(3,'Un test détecte 99 % des malades avec 1 % de faux positifs. 1 % de la population est malade. Probabilité en % d’être malade si le test est positif ?',50,'Sur 10 000 : 99 vrais positifs et 99 faux positifs.','Bayes'),
+    E(3,'Avec 8 billes dont une plus lourde et une balance à plateaux, combien de pesées minimum garantissent de la trouver ?',2,'On pèse 3 contre 3, puis 1 contre 1.','Division en trois'),
+    E(3,'Un capital placé à 7 % par an double en environ combien d’années (entier le plus proche) ?',10,'Règle de 72 : 72 / 7 ≈ 10.','Règle de 72'),
+    E(3,'Une corde fait le tour de la Terre. On l’allonge de 10 m. À quelle hauteur uniforme flotte-t-elle, en mètres (2 décimales) ?',1.59,'Δrayon = 10 / (2π) ≈ 1,59 m, indépendamment du rayon.','Géométrie contre-intuitive'),
+    E(3,'Combien de zéros terminent le nombre 100! (factorielle) ?',24,'Facteurs 5 : 20 + 4 = 24.','Arithmétique'),
+    E(3,'Trois pièces équilibrées sont lancées. Probabilité d’au moins deux faces (en fraction) ?',1/2,'3 cas à deux faces + 1 cas à trois, sur 8.','Probabilités')
+  ];
+  L.register({ id: 'enigmes', group: 'Chiffres', name: 'Énigmes chiffrées', blurb: 'Pièges de calcul et brainteasers courts.', target: [40, 60, 90], items: eni,
+    make: it => ({ kind: 'input', prompt: 'Ta réponse (un nombre ou une fraction)', html: '<p class="passage">' + it.text + '</p>', answer: it.answer, tol: Math.abs(it.answer - 1.59) < 1e-9 ? 0.011 : 0.002, rule: it.rule, steps: [it.why], display: it.answer === 1/6 ? '1/6' : L.fr(it.answer), spot: 'Méfie-toi de la première réponse qui vient. Vérifie-la en la réinjectant dans l’énoncé.', inputmode: 'text' }),
+    reflex: 'Pose l’équation ou teste la réponse intuitive dans l’énoncé.' });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Calibrage des niveaux : 1 = standard exigeant, 2 = difficile, 3 = expert (utilisé par les tests blancs).
+   Chargé après les générateurs : il décale les anciennes règles et ajoute le niveau expert. */
+(function (g) {
+  const L = g.LAB, { chr, pos, mod, tiles, sg, fr, qcm } = L;
+  const V = L.viz, { svg, shape, arrow, dots, series, range, FILLS, lines, chiral, rot, mir, key, norm, moved, draw } = V;
+
+  /* ---------- Outils ---------- */
+  function seqQ(r, s, rule, steps, spot, gap) {
+    const k = gap && r() < .5 ? r.int(s.length - 4, s.length - 2) : s.length - 1;
+    return { kind: 'input', prompt: k === s.length - 1 ? 'Quel élément complète la suite ?' : 'Quel élément manque dans la suite ?', html: tiles(s.map((v, i) => i === k ? null : v)), answer: s[k], rule, steps: [...steps, 'Suite complète : ' + s.join(', ') + '. Réponse : ' + s[k] + '.'], spot, inputmode: 'text' };
+  }
+  const gen = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+  const rec = (init, n, f) => { const s = init.slice(); while (s.length < n) s.push(f(s, s.length)); return s; };
+
+  /* QCM sur figures composées : chaque piège ne diffère de la bonne réponse que par UN attribut. */
+  function near(r, state, alts, render) {
+    const good = render(state), bads = [];
+    for (const k of r.shuffle(Object.keys(alts))) for (const v of r.shuffle(alts[k])) { const x = render(Object.assign({}, state, { [k]: v })); if (x !== good && !bads.includes(x)) { bads.push(x); break; } }
+    for (const k of r.shuffle(Object.keys(alts))) for (const v of alts[k]) { const x = render(Object.assign({}, state, { [k]: v })); if (x !== good && !bads.includes(x)) bads.push(x); }
+    return qcm(r, good, bads);
+  }
+
+  /* ---------- Suites numériques expertes ---------- */
+  const num3 = [
+    r => { const a = r.int(2, 9), b = r.int(20, 35), c = r.int(50, 70), d = r.int(3, 7), e = r.int(2, 4), f = r.int(4, 9);
+      const s = gen(11, i => i % 3 === 0 ? a + (i/3) * d : i % 3 === 1 ? b + ((i-1)/3) * ((i-1)/3 + 1) / 2 * e : c - ((i-2)/3) * f);
+      return seqQ(r, s, 'Trois suites entrelacées', ['Lis un terme sur trois.', 'Série A : +' + d + '. Série B : écarts +' + e + ', +' + 2*e + ', +' + 3*e + '. Série C : −' + f + '.'], 'Suite très longue sans cohérence à un ou à un sur deux : teste un sur trois.'); },
+    r => { const a = r.int(1, 12), d = r.int(2, 9), e = r.int(1, 4); let x = a, y = d; const s = gen(7, i => { const v = x; x += y; y += e * 2 ** i; return v; });
+      return seqQ(r, s, 'Écarts des écarts géométriques', ['Écarts : ' + s.slice(1).map((v, i) => v - s[i]).join(', ') + '.', 'Les écarts de ces écarts doublent : ' + gen(5, i => e * 2 ** i).join(', ') + '.'], 'Descends d’un étage : si les écarts ne donnent rien, calcule leurs écarts puis leurs quotients.'); },
+    r => { const a = r.int(3, 9), k = r.int(1, 4); const s = rec([a], 8, (s, i) => i % 2 ? s[i-1] * 2 + (k + (i >> 1)) : s[i-1] * 2 - (k + (i >> 1) - 1));
+      return seqQ(r, s, 'Double et correction mobile', ['Chaque terme = précédent × 2, puis correction.', 'Corrections successives : ' + s.slice(1).map((v, i) => sg(v - 2 * s[i])).join(', ') + '.'], 'Quotient proche de 2 : note le reste « terme − 2 × précédent » et cherche sa propre logique.'); },
+    r => { let p = r.int(1, 3), q = p + r.int(1, 3); const s = gen(5, () => { const v = p + '/' + q; const np = p + q; q = np + q; p = np; return v; });
+      const x = seqQ(r, s, 'Fractions chaînées', ['Nouveau numérateur = ancien numérateur + ancien dénominateur.', 'Nouveau dénominateur = nouveau numérateur + ancien dénominateur.'], 'Compare le haut d’une fraction au haut et au bas de la précédente.'); x.prompt = 'Quelle fraction complète la suite ? (format a/b)'; return x; },
+    r => { const st = r.int(2, 5), k = r.int(-3, 3); const s = gen(6, i => (st+i) ** 3 - (st+i) ** 2 + k);
+      return seqQ(r, s, 'n³ − n²', ['Termes : n³ − n²' + (k ? ' ' + sg(k) : '') + ' pour n = ' + st + ' à ' + (st+5) + '.', 'Équivalent : n² × (n − 1).'], 'Compare chaque terme aux carrés et cubes voisins.', true); },
+    r => { const a = r.int(5, 30), F = [r.int(1, 4), r.int(2, 6)]; while (F.length < 7) F.push(F[F.length-1] + F[F.length-2]); const s = rec([a], 8, (s, i) => s[i-1] + (i % 2 ? 1 : -1) * F[i-1]);
+      return seqQ(r, s, 'Écarts de Fibonacci à signe alterné', ['Écarts : ' + s.slice(1).map((v, i) => sg(v - s[i])).join(', ') + '.', 'En valeur absolue, chaque écart est la somme des deux précédents ; le signe alterne.'], 'Analyse séparément le signe et la taille des écarts.'); },
+    r => { const a = r.int(2, 6), b = r.int(3, 8); const s = rec([a, b], 7, (s, i) => 2 * s[i-1] + s[i-2] - i);
+      return seqQ(r, s, 'Récurrence pondérée', ['Terme = 2 × précédent + avant-précédent − rang (en partant de 0).', 'Exemple : ' + s[2] + ' = 2 × ' + s[1] + ' + ' + s[0] + ' − 2.'], 'Si le quotient tend vers 2,4, teste 2 × précédent + avant-précédent, puis le reste.'); }
+  ];
+
+  /* ---------- Lettres expertes ---------- */
+  const LS = 'Convertis tout en rangs et travaille colonne par colonne ou un terme sur n.';
+  const let3 = [
+    r => { const a = r.int(1, 26), b = r.int(1, 26), c = r.int(1, 26), d = r.int(2, 4), e = r.int(2, 5); const s = gen(10, i => chr(i%3 === 0 ? a + (i/3)*d : i%3 === 1 ? b - ((i-1)/3)*e : c + ((i-2)/3) * ((i-2)/3 + 1)));
+      return seqQ(r, s, 'Trois alphabets entrelacés', ['Un terme sur trois.', 'Série A : +' + d + '. Série B : −' + e + '. Série C : +2, +4, +6.'], LS); },
+    r => { const a = r.int(1, 20), b = r.int(1, 20); const s = gen(5, i => chr(a + i*(i+1)/2) + chr(b - i*i) + chr(a + b + i*3));
+      return seqQ(r, s, 'Triplets à pas variables', ['1re lettre : +1, +2, +3, +4.', '2e lettre : −1, −3, −5, −7.', '3e lettre : +3 constant.'], LS); },
+    r => { const a = r.int(1, 12), d = r.int(1, 3); const s = gen(5, i => { const x = a + i*d, y = x + i + 2; return chr(x) + chr(y) + chr(x + y); });
+      return seqQ(r, s, 'Troisième lettre = somme', ['1re lettre : +' + d + '.', 'Écart entre 1re et 2e : 2, 3, 4, 5, 6.', '3e lettre : somme des rangs des deux premières, modulo 26.'], 'Teste une opération entre les lettres d’un même bloc.'); },
+    r => { const a = r.int(1, 26), k = r.int(2, 3); const s = rec([a], 7, (s, i) => 27 - s[i-1] + k * i).map(v => chr(v));
+      return seqQ(r, s, 'Miroir puis décalage croissant', ['Chaque lettre = miroir de la précédente (27 − rang), décalé de +' + k + ', +' + 2*k + ', +' + 3*k + '…'], 'Sauts énormes et alternés : compare chaque lettre au miroir de la précédente.'); },
+    r => { const a = r.int(1, 6), b = r.int(1, 6); const s = rec([a, b], 8, (s, i) => s[i-1] + s[i-2] + 1).map(v => chr(v));
+      return seqQ(r, s, 'Fibonacci augmenté', ['Rang = somme des deux précédents + 1, modulo 26.'], 'Presque une somme : mesure l’écart constant.'); }
+  ];
+  const aln3 = [
+    r => { const a = r.int(1, 8), d = r.int(2, 4), n = r.int(2, 6); const s = rec([n], 5, (s, i) => s[i-1] * 2 + pos(chr(a + i*d))).map((v, i) => chr(a + i*d) + v);
+      return seqQ(r, s, 'Nombre récursif lié à la lettre', ['Lettre : +' + d + '.', 'Nombre = 2 × nombre précédent + rang de la lettre du bloc.'], 'Si le nombre fait à peu près ×2, regarde le reste et compare-le à la lettre.'); },
+    r => { const a = r.int(1, 7), b = r.int(18, 26), d = r.int(1, 3); const s = gen(5, i => chr(a + i*d) + ((b - i*2) - (a + i*d)) + chr(b - i*2));
+      return seqQ(r, s, 'Nombre = écart des rangs', ['1re lettre : +' + d + '. Dernière lettre : −2.', 'Nombre = rang de la dernière − rang de la première.'], 'Quand le nombre est encadré de lettres, teste somme, écart et produit des rangs.'); },
+    r => { const a = r.int(1, 6), n = r.int(3, 9), e = r.int(2, 5); const s = gen(8, i => i % 2 ? chr(26 - a - ((i-1)/2) * 3) + ((n + (i-1)/2) ** 2) : chr(a + (i/2)*(i/2+1)/2) + (n * 10 - (i/2) * e));
+      return seqQ(r, s, 'Deux suites alphanumériques entrelacées', ['Blocs impairs : lettre +1, +2, +3 ; nombre −' + e + '.', 'Blocs pairs : lettre −3 ; carrés consécutifs.'], 'Huit blocs : sépare d’abord les rangs pairs et impairs.'); }
+  ];
+
+  /* ---------- Dominos experts ---------- */
+  const m7 = v => mod(v, 7);
+  const domQ = (list, rule, steps) => ({ kind: 'domino', prompt: 'Quel domino complète la série ?', html: '<div class="dominos">' + list.slice(0, -1).map(L.domino).join('') + L.domino(['?','?']) + '</div>', answer: list[list.length-1], rule, steps: [...steps, 'Les dominos comptent en boucle de 0 à 6.', 'Réponse : ' + list[list.length-1][0] + ' en haut, ' + list[list.length-1][1] + ' en bas.'], spot: 'Si aucune ligne n’est régulière, calcule somme et différence de chaque domino, puis compare avec le suivant.' });
+  const dom3 = [
+    r => { let t = r.int(0,6), b = r.int(1,6); const k = r.pick([1,2,3,-2]); return domQ(gen(7, () => { const v = [t, b]; t = m7(t + b); b = m7(b + k); return v; }), 'Haut cumulatif', ['Nouveau haut = haut + bas du domino précédent.', 'Bas : ' + sg(k) + ' à chaque fois.']); },
+    r => { const a = r.int(0,6), b = r.int(0,6), c = r.int(0,6), d = r.int(0,6); return domQ(gen(8, i => { const j = i >> 1; return i % 2 ? [m7(c - j*(j+1)/2), m7(d + 3*j)] : [m7(a + j*j), m7(b - 2*j)]; }), 'Entrelacement à pas croissants', ['Dominos impairs : haut +1, +3, +5 ; bas −2.', 'Dominos pairs : haut −1, −2, −3 ; bas +3.']); },
+    r => { let t = r.int(0,6), b = r.int(0,6); if (!t && !b) b = 3; return domQ(gen(7, () => { const v = [t, b]; [t, b] = [m7(t + b), m7(t + 2*b)]; return v; }), 'Dépendance croisée', ['Nouveau haut = haut + bas.', 'Nouveau bas = nouveau haut + ancien bas.']); }
+  ];
+
+  /* ---------- Carrés experts ---------- */
+  function gridQ(r, f, rule, text) {
+    const rows = [0,1,2].map(() => { const [a, b] = f.pick(r); return [a, b, f.op(a, b)]; });
+    return { kind: 'input', prompt: 'Quel nombre manque dans le carré ?', html: '<div class="ngrid">' + rows.map((row, i) => row.map((v, j) => i === 2 && j === 2 ? '<span class="tile q">?</span>' : '<span class="tile">' + v + '</span>').join('')).join('') + '</div>', answer: rows[2][2], rule, steps: [text, 'Ligne 3 : ' + rows[2][0] + ' et ' + rows[2][1] + ' donnent ' + rows[2][2] + '.'], spot: 'Teste les identités sur la ligne 1 puis valide sur la ligne 2 : carrés, produit corrigé, chiffres.', inputmode: 'text' };
+  }
+  const pair = (lo, hi) => r => [r.int(lo, hi), r.int(lo, hi)];
+  const ds = n => String(n).split('').reduce((s, c) => s + +c, 0);
+  const car3 = [
+    r => gridQ(r, { pick: pair(3, 13), op: (a, b) => a*a + b*b - a*b }, 'Identité à trois termes', '3e case = a² + b² − a × b.'),
+    r => gridQ(r, { pick: pair(14, 89), op: (a, b) => ds(a) * ds(b) }, 'Produit des sommes de chiffres', '3e case = (somme des chiffres de a) × (somme des chiffres de b).'),
+    r => gridQ(r, { pick: r => { const b = r.int(2, 9); return [b + r.int(3, 12), b]; }, op: (a, b) => (a - b) ** 2 + a + b }, 'Écart au carré plus somme', '3e case = (a − b)² + a + b.'),
+    r => gridQ(r, { pick: r => [2 * r.int(2, 9), r.int(3, 12)], op: (a, b) => a * b / 2 + a - b }, 'Demi-produit corrigé', '3e case = a × b / 2 + a − b.')
+  ];
+
+  /* ---------- Codes experts ---------- */
+  const WORDS = ['CHAT','LUNE','PORTE','VENTE','BILAN','MARGE','DETTE','FONDS','ACTIF','RENTE','PLAN','CLIENT','MARQUE','PRIME','COURS','FUSION','ACHAT','VALEUR','GAIN','LIVRE','TABLE','NUAGE','ROUTE','PIANO','SUCRE','TIGRE','BRAVO','CARTE','MONDE','CAPITAL','TRAVAIL','JARDIN'];
+  function codeQ(r, f, rule, steps) {
+    const w = r.shuffle(WORDS), second = w.slice(1).find(x => x.length !== w[0].length), ex = [w[0], second], t = w.slice(1).find(x => x !== second);
+    return { kind: 'input', prompt: 'Même code : comment s’écrit « ' + t + ' » ?', html: '<div class="codes">' + ex.map(x => '<div><b>' + x + '</b><span>devient</span><b>' + f(x) + '</b></div>').join('') + '<div><b>' + t + '</b><span>devient</span><b class="qm">?</b></div></div>', answer: f(t), rule, steps: [...steps, t + ' donne ' + f(t) + '.'], spot: 'Compare les décalages selon la nature de la lettre (voyelle, consonne), sa position et la longueur du mot.', inputmode: 'text' };
+  }
+  const map = (w, f) => w.split('').map((c, i) => chr(f(pos(c), i, w, c))).join('');
+  const cod3 = [
+    r => { const v = r.int(2, 5), c = r.pick([-1,-2,-3]); return codeQ(r, w => map(w, (p, i, x, ch) => p + ('AEIOUY'.includes(ch) ? v : c)), 'Voyelles et consonnes', ['Voyelles : +' + v + '. Consonnes : ' + sg(c) + '.']); },
+    r => { const s = r.pick([1,-1]); return codeQ(r, w => map(w.slice(Math.ceil(w.length/2)) + w.slice(0, Math.ceil(w.length/2)), (p, i) => p + s * (i + 1)), 'Moitiés échangées + décalage', ['Les deux moitiés du mot sont échangées (la première garde la lettre centrale).', 'Puis décalage de ' + sg(s) + ', ' + sg(2*s) + ', ' + sg(3*s) + '… selon la position.']); },
+    r => { const s = r.pick([1,-1]); return codeQ(r, w => map(w, (p, i, x) => 27 - p + s * x.length), 'Miroir + longueur du mot', ['Lettre miroir (27 − rang), puis ' + (s > 0 ? '+' : '−') + ' le nombre de lettres du mot.']); },
+    r => codeQ(r, w => map(w, (p, i, x) => p + pos(x[(i + 1) % x.length])), 'Somme avec la lettre suivante', ['Chaque lettre codée = rang de la lettre + rang de la suivante (la dernière reboucle sur la première), modulo 26.'])
+  ];
+
+  /* ---------- Données expertes (esprit PE / M&A) ---------- */
+  const table = (head, rows) => '<div class="scroll"><table class="data"><thead><tr>' + head.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.map(x => '<tr>' + x.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  const dq = (html, prompt, v, unit, steps, rule, tol = .15) => { const a = Math.round(v * 10) / 10; return { kind: 'input', html, prompt: prompt + ' (en ' + unit + ', 1 décimale)', answer: a, tol, steps: [...steps, 'Résultat : ' + fr(a) + ' ' + unit + '.'], rule, spot: 'Décompose en étapes intermédiaires et écris chacune : l’erreur vient presque toujours d’une base ou d’une unité.', inputmode: 'text' }; };
+  const data3 = [
+    r => { const e = r.int(20, 60), m1 = r.int(14, 18) / 2, g1 = r.int(30, 90), x = r.pick([-1, 0, .5, 1]), m2 = m1 + x, d0 = Math.round(e * m1 * r.int(40, 60) / 100), d1 = Math.round(d0 * r.int(30, 70) / 100), e2 = Math.round(e * (1 + g1/100));
+      const q0 = e * m1 - d0, q1 = e2 * m2 - d1, moic = q1 / q0;
+      return dq(table(['LBO', 'Entrée', 'Sortie (5 ans)'], [['EBITDA (M€)', e, e2], ['Multiple VE / EBITDA', fr(m1) + 'x', fr(m2) + 'x'], ['Dette nette (M€)', d0, d1]]), 'Quel est le TRI annuel de l’investisseur en capital, sans dividendes ?', (moic ** .2 - 1) * 100, '%', ['Equity entrée : ' + e + ' × ' + fr(m1) + ' − ' + d0 + ' = ' + fr(q0) + '.', 'Equity sortie : ' + e2 + ' × ' + fr(m2) + ' − ' + d1 + ' = ' + fr(q1) + '.', 'MOIC = ' + fr(moic) + 'x ; TRI = MOIC^(1/5) − 1.'], 'TRI de LBO', .6); },
+    r => { const A = r.int(30, 80) * 10, mA = r.int(10, 20), B = r.int(10, 29) * 10, mB = r.int(22, 34), gA = r.int(3, 9), gB = r.int(15, 30);
+      const sA = A * (1 + gA/100), sB = B * (1 + gB/100), v = (sA * mA + sB * mB) / (sA + sB) - (A * mA + B * mB) / (A + B);
+      return dq(table(['Division', 'CA N (M€)', 'Marge', 'Croissance N+1'], [['Cœur', A, mA + ' %', gA + ' %'], ['Digital', B, mB + ' %', gB + ' %']]), 'À marges constantes par division, de combien évolue la marge du groupe en N+1 ?', v, 'points', ['CA N+1 : ' + fr(sA) + ' et ' + fr(sB) + '.', 'Marge N : ' + fr((A*mA+B*mB)/(A+B)) + ' % ; marge N+1 : ' + fr((sA*mA+sB*mB)/(sA+sB)) + ' %.'], 'Effet mix', .1); },
+    r => { const s = r.int(40, 90) * 10, p = r.int(4, 9), vol = -r.int(2, 8), vc = r.int(45, 65), fx = r.int(12, 25);
+      const e0 = s * (1 - vc/100 - fx/100), s1 = s * (1 + p/100) * (1 + vol/100), e1 = s1 - s * vc/100 * (1 + vol/100) - s * fx/100;
+      return dq(table(['Compte N', 'Valeur'], [['CA', s + ' M€'], ['Coûts variables', vc + ' % du CA'], ['Coûts fixes', fx + ' % du CA'], ['Scénario N+1', 'prix +' + p + ' %, volumes ' + vol + ' %']]), 'Variation de l’EBITDA en N+1 ? Mets le signe', (e1 / e0 - 1) * 100, '%', ['EBITDA N : ' + fr(e0) + '.', 'Le prix touche le CA seul ; le volume touche CA et coûts variables.', 'EBITDA N+1 : ' + fr(e1) + '.'], 'Pont prix-volume', .2); },
+    r => { const s = r.int(30, 80) * 10, g1 = r.int(15, 35), g2 = -r.int(5, 20), g3 = r.int(8, 25);
+      const end = s * (1 + g1/100) * (1 + g2/100) * (1 + g3/100);
+      return dq(table(['Année', 'N', 'N+1', 'N+2', 'N+3'], [['Croissance du CA', '–', '+' + g1 + ' %', g2 + ' %', '+' + g3 + ' %'], ['CA (M€)', s, '', '', '']]), 'TCAM du chiffre d’affaires entre N et N+3 ?', ((end / s) ** (1/3) - 1) * 100, '%', ['Multiple total : ' + [g1, g2, g3].map(x => fr(1 + x/100)).join(' × ') + ' = ' + (end/s).toFixed(3).replace('.', ',') + '.', 'TCAM = multiple^(1/3) − 1.'], 'TCAM composé', .25); }
+  ];
+
+  /* ---------- Séries de figures expertes ---------- */
+  const SP = 'Traite les attributs un par un. Les pièges ne diffèrent de la bonne réponse que sur un seul détail : vérifie-les tous.';
+  const pt = (a, R) => [50 + R * Math.sin(a * Math.PI / 4), 50 - R * Math.cos(a * Math.PI / 4)];
+  const needle = (a, R, w) => { const [x, y] = pt(a, R); return '<line x1="50" y1="50" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="currentColor" stroke-width="' + w + '" stroke-linecap="round"/>'; };
+  const clockFig = s => { const [x, y] = pt(s.c, 42); return svg('<circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/>' + needle(s.a, 18, 8) + needle(s.b, 34, 3) + '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="6" ' + (s.f ? 'fill="currentColor"' : 'fill="none"') + ' stroke="currentColor" stroke-width="2.5"/>'); };
+  const multi = s => { const RING = V.RING; let o = '<g stroke="currentColor" stroke-opacity=".28" fill="none" stroke-width="1.5">' + range(9).map(i => '<rect x="' + (8 + i%3*28) + '" y="' + (8 + (i/3|0)*28) + '" width="28" height="28"/>').join('') + '</g>';
+    [['p', 0], ['q', 1], ['t', 2]].forEach(([k, kind]) => { const [c, w] = RING[mod(s[k], 8)], x = 22 + c*28, y = 22 + w*28;
+      o += kind === 0 ? '<circle cx="' + x + '" cy="' + y + '" r="5" fill="currentColor"/>' : kind === 1 ? '<rect x="' + (x-10) + '" y="' + (y-10) + '" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6"/>' : '<circle cx="' + x + '" cy="' + y + '" r="12.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/>'; });
+    return svg(o); };
+  const combo = s => svg(shape(s.n, 'vide', 50, 43, 41) + '<g transform="translate(23.5 16.5) scale(.53)">' + arrow(s.r * 45, FILLS[mod(s.f, 3)]) + '</g>' + range(s.d).map(i => '<circle cx="' + (50 - (s.d - 1) * 6 + i * 12) + '" cy="93" r="4.5" fill="currentColor"/>').join(''));
+  const sq = (r, st, render, alts, rule, steps, shown = 5) => Object.assign({ prompt: 'Quelle figure vient ensuite ?', html: series(range(shown).map(i => render(st(i)))), rule, steps, spot: SP }, near(r, st(shown), alts(st(shown)), render));
+  const ser3 = [
+    r => { const a = r.int(0,7), b = r.int(0,7), c = r.int(0,7), d = r.pick([1,3,-1,-3]), e = r.pick([2,-2,3,-3]); const st = i => ({ a: mod(a + i*d, 8), b: mod(b + i*(i+1)/2, 8), c: mod(c + i*e, 8), f: i % 3 === 0 ? 1 : 0 });
+      return sq(r, st, clockFig, s => ({ a: [mod(s.a+1,8), mod(s.a-1,8), mod(s.a+4,8)], b: [mod(s.b+1,8), mod(s.b-1,8), mod(s.b+4,8)], c: [mod(s.c+1,8), mod(s.c-1,8)], f: [1 - s.f] }), 'Cadran à quatre règles', ['Aiguille épaisse : ' + sg(d*45) + '° par case.', 'Aiguille fine : +45°, +90°, +135°… (accélération).', 'Pastille : ' + sg(e*45) + '° par case.', 'La pastille est noire une case sur trois.'], 6); },
+    r => { const a = r.int(0,7), b = r.int(0,7), c = r.int(0,7), d = r.pick([1,3,-3]), e = r.pick([-1,-2,2]); const st = i => ({ p: mod(a + i*d, 8), q: mod(b + i*e, 8), t: mod(c + i*(i+1)/2, 8) });
+      return sq(r, st, multi, s => ({ p: [mod(s.p+1,8), mod(s.p-1,8), mod(s.p+4,8)], q: [mod(s.q+1,8), mod(s.q-1,8)], t: [mod(s.t+1,8), mod(s.t-1,8), mod(s.t+4,8)] }), 'Trois mobiles', ['Point : ' + sg(d) + ' case(s) sur le pourtour.', 'Carré : ' + sg(e) + ' case(s).', 'Cercle pointillé : +1, +2, +3, +4… (accélération).'], 5); },
+    r => { const n = r.int(0,2), a = r.int(0,7), d = r.pick([3,-3,5]), o = r.int(0,2); const N = [3,4,5,6]; const st = i => ({ n: N[mod(n + i, 4)], r: mod(a + i*d, 8), f: mod(o - i, 3), d: 1 + mod(i * 3, 4) });
+      return sq(r, st, combo, s => ({ n: N.filter(x => x !== s.n), r: [mod(s.r+1,8), mod(s.r-2,8), mod(s.r+4,8)], f: [mod(s.f+1,3), mod(s.f+2,3)], d: [1,2,3,4].filter(x => x !== s.d) }), 'Quatre cycles superposés', ['Contour : cycle de 4 formes (3, 4, 5, 6 côtés).', 'Flèche : ' + sg(d*45) + '° par case.', 'Remplissage : cycle de 3, en sens inverse.', 'Points : +3 modulo 4 à chaque case.'], 6); },
+    r => { const a = r.int(0,7), b = r.int(0,7), n = r.int(0,1); const st = i => i % 2 ? { n: [6,5,4,3][(i-1)/2], r: mod(b - ((i-1)/2) * 3, 8), f: mod((i-1)/2, 3), d: 1 + (i-1)/2 } : { n: [3,4,5,6][i/2], r: mod(a + (i/2) * (i/2+1)/2, 8), f: mod(n + i/2 + 1, 3), d: 4 - i/2 };
+      return sq(r, st, combo, s => ({ n: [3,4,5,6].filter(x => x !== s.n), r: [mod(s.r+1,8), mod(s.r-1,8), mod(s.r+4,8)], f: [mod(s.f+1,3), mod(s.f+2,3)], d: [1,2,3,4].filter(x => x !== s.d) }), 'Deux séries entrelacées', ['Cases impaires : un côté de plus, rotation +45°, +90°, +135°, un point de moins.', 'Cases paires : un côté de moins, rotation −135°, un point de plus.', 'Chaque série a son propre cycle de remplissage.'], 6); }
+  ];
+
+  /* ---------- Matrices expertes ---------- */
+  const RPOS = gen(8, i => pt(i, 40));
+  const layered = s => svg('<g transform="translate(14 14) scale(.72)">' + lines(new Set(s.l)) + '</g>' + s.p.map(i => '<circle cx="' + RPOS[i][0].toFixed(1) + '" cy="' + RPOS[i][1].toFixed(1) + '" r="4.8" fill="currentColor"/>').join(''));
+  const SO = { xor: (a, b) => [...a, ...b].filter(x => !(a.includes(x) && b.includes(x))), union: (a, b) => [...new Set([...a, ...b])], inter: (a, b) => a.filter(x => b.includes(x)), minus: (a, b) => a.filter(x => !b.includes(x)) };
+  const NAMES = { xor: 'OU exclusif (les éléments communs disparaissent)', union: 'réunion (tout est conservé)', inter: 'intersection (seul le commun reste)', minus: 'soustraction (1re case moins 2e)' };
+  const toggle = (a, v) => a.includes(v) ? a.filter(x => x !== v) : [...a, v];
+  const norml = a => a.slice().sort((x, y) => x - y);
+  const matrix = (cells) => '<div class="matrix">' + cells.slice(0, 8).map(c => '<div class="cell">' + c + '</div>').join('') + '<div class="cell q">?</div></div>';
+  const MSP = 'Sépare les calques (traits, points, formes) et teste pour chacun : réunion, intersection, OU exclusif, soustraction.';
+  function layerQ(opL, opP, rule) {
+    return r => {
+      const draw3 = (op) => { for (;;) { const a = r.shuffle(range(8)).slice(0, r.int(3,5)), b = r.shuffle(range(8)).slice(0, r.int(3,4)), c = SO[op](a, b); if (c.length >= 1 && c.length <= 6 && a.some(x => b.includes(x)) && b.some(x => !a.includes(x))) return [norml(a), norml(b), norml(c)]; } };
+      const rows = range(3).map(() => { const l = draw3(opL), p = draw3(opP); return range(3).map(j => ({ l: l[j], p: p[j] })); });
+      const ans = rows[2][2];
+      const alts = { l: r.shuffle(range(8)).map(v => norml(toggle(ans.l, v))).filter(x => x.length), p: r.shuffle(range(8)).map(v => norml(toggle(ans.p, v))).filter(x => x.length) };
+      return Object.assign({ prompt: 'Quelle figure complète la matrice ?', html: matrix(rows.flat().map(layered)), rule, spot: MSP, steps: ['Traits : ' + NAMES[opL] + '.', 'Points périphériques : ' + NAMES[opP] + '.', 'Les deux calques sont indépendants et se lisent ligne par ligne.'] }, near(r, ans, alts, layered));
+    };
+  }
+  const mat3 = [
+    layerQ('xor', 'union', 'Deux calques : exclusif et réunion'),
+    layerQ('minus', 'xor', 'Deux calques : soustraction et exclusif'),
+    r => { const o = r.int(0,2), p = r.int(0,2), q = r.int(0,2), a = range(3).map(() => r.int(0,7)), inc = r.shuffle([1,2,3]); const N = r.shuffle([3,4,5,6]).slice(0,3);
+      const lat = (i, j, s, k) => mod(s + j + k * i, 3);
+      const st = (i, j) => ({ n: N[lat(i,j,o,1)], f: lat(i,j,p,2), r: mod(a[i] + j * inc[i], 8), d: 1 + lat(i,j,q,1) });
+      const ans = st(2,2);
+      return Object.assign({ prompt: 'Quelle figure complète la matrice ?', html: matrix(range(9).map(k => combo(st(k/3|0, k%3)))), rule: 'Quatre attributs croisés', spot: MSP, steps: ['Contour : chaque forme apparaît une fois par ligne et colonne.', 'Remplissage : même principe, indépendamment.', 'Points : 1, 2, 3 répartis une fois par ligne.', 'Flèche : rotation constante dans une ligne, mais différente d’une ligne à l’autre (' + inc.map(x => x*45 + '°').join(', ') + ').'] },
+        near(r, ans, { n: N.filter(x => x !== ans.n), f: [mod(ans.f+1,3), mod(ans.f+2,3)], r: [mod(ans.r+1,8), mod(ans.r-1,8), mod(ans.r+4,8)], d: [1,2,3].filter(x => x !== ans.d) }, combo)); },
+    layerQ('inter', 'minus', 'Deux calques : intersection et soustraction')
+  ];
+
+  /* ---------- Pièces marquées : rotation, intrus, analogies ---------- */
+  const mturn = (m, k) => { let c = m.c, d = m.d; for (let i = 0; i < mod(k,4); i++) { c = c.map(([a, b]) => [-b, a]); d = [-d[1], d[0]]; } return mshift(c, d); };
+  const mflip = m => mshift(m.c.map(([a, b]) => [-a, b]), [-m.d[0], m.d[1]]);
+  function mshift(c, d) { const x = Math.min(...c.map(p => p[0])), y = Math.min(...c.map(p => p[1])); return { c: norm(c), d: [d[0] - x, d[1] - y] }; }
+  const mdraw = m => { const w = Math.max(...m.c.map(p => p[0])) + 1, h = Math.max(...m.c.map(p => p[1])) + 1, u = Math.min(19, 92 / Math.max(w, h)), ox = (100 - w*u)/2, oy = (100 - h*u)/2;
+    return svg(m.c.map(([x, y]) => '<rect x="' + (ox+x*u).toFixed(1) + '" y="' + (oy+y*u).toFixed(1) + '" width="' + u.toFixed(1) + '" height="' + u.toFixed(1) + '" fill="currentColor" fill-opacity=".82" stroke="var(--card)" stroke-width="1.8"/>').join('') + '<circle cx="' + (ox+(m.d[0]+.5)*u).toFixed(1) + '" cy="' + (oy+(m.d[1]+.5)*u).toFixed(1) + '" r="' + (u*.28).toFixed(1) + '" fill="#ffd43b"/>'); };
+  const marked = (r, n) => { const c = chiral(r, n), d = r.pick(c); return { c, d }; };
+  const dotMoved = (r, m) => { const near = m.c.filter(p => Math.abs(p[0]-m.d[0]) + Math.abs(p[1]-m.d[1]) === 1); return { c: m.c, d: r.pick(near) }; };
+  const RSP = 'Repère la position de la pastille par rapport à la plus longue branche, dans le sens horaire. Un seul carré d’écart suffit à invalider.';
+  const spa3 = [r => { const m = marked(r, 9), good = mturn(m, r.int(1,3)); const k = r.shuffle([0,1,2,3]);
+    const bads = [mturn(dotMoved(r, m), k[0]), mturn(mflip(m), k[1]), mturn(dotMoved(r, m), k[2]), mturn(mflip(dotMoved(r, m)), k[3]), mturn(dotMoved(r, m), k[3])];
+    return Object.assign({ prompt: 'Quelle proposition est la même pièce tournée, pastille comprise ?', html: '<div class="figrow solo"><div class="cell">' + mdraw(m) + '</div></div>', rule: 'Rotation d’une pièce marquée', spot: RSP, steps: ['La bonne réponse s’obtient par rotation seule : contour et pastille tournent ensemble.', 'Les pièges ont la pastille décalée d’un carré, ou sont des images miroir.'] }, qcm(r, mdraw(good), r.shuffle(bads).map(mdraw))); }];
+  const hands = (a, off) => svg('<circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/>' + needle(a, 18, 8) + needle(a + off[0], 34, 3) + (() => { const [x, y] = pt(a + off[1], 42); return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="6.5" fill="currentColor"/>'; })());
+  const int3 = [
+    r => { const m = marked(r, 8), k = r.shuffle([0,1,2,3]); const bad = mturn(dotMoved(r, m), k[3]);
+      return Object.assign({ prompt: 'Quelle figure est l’intrus ?', html: '', rule: 'Pastille déplacée', spot: RSP, steps: ['Trois figures sont la même pièce marquée, tournée.', 'Dans l’intrus, la pastille est décalée d’un carré.'] }, qcm(r, mdraw(bad), k.slice(0,3).map(i => mdraw(mturn(m, i))))); },
+    r => { const o = [r.pick([1,2,3]), r.pick([5,6,7])], rots = r.shuffle(range(8)).slice(0,4); const which = r.int(0,1); const wrong = o.slice(); wrong[which] = mod(o[which] + r.pick([1,-1]), 8);
+      return Object.assign({ prompt: 'Quelle figure est l’intrus ? (les cadrans peuvent être tournés)', html: '', rule: 'Angles relatifs', spot: 'Prends l’aiguille épaisse comme midi et mesure les deux autres éléments en pas de 45°.', steps: ['Depuis l’aiguille épaisse, sens horaire : aiguille fine à ' + o[0]*45 + '° et pastille à ' + o[1]*45 + '° dans trois figures.', 'L’intrus a ' + (which ? 'la pastille' : 'l’aiguille fine') + ' à ' + wrong[which]*45 + '°.'] }, qcm(r, hands(rots[3], wrong), rots.slice(0,3).map(a => hands(a, o)))); },
+    r => { const m = marked(r, 9), k = r.shuffle([0,1,2,3]);
+      return Object.assign({ prompt: 'Quelle figure est l’intrus ?', html: '', rule: 'Miroir d’une grande pièce marquée', spot: RSP, steps: ['Trois figures sont des rotations de la même pièce.', 'L’intrus est son image miroir.'] }, qcm(r, mdraw(mturn(mflip(m), k[3])), k.slice(0,3).map(i => mdraw(mturn(m, i))))); }
+  ];
+  const anaWrap = (a, b, c) => '<div class="figrow analogy"><div class="cell">' + a + '</div><i>est à</i><div class="cell">' + b + '</div><i>comme</i><div class="cell">' + c + '</div><i>est à</i><div class="cell q">?</div></div>';
+  const ASP = 'Écris la transformation attribut par attribut avant de regarder les propositions.';
+  const ana3 = [
+    r => { const dn = r.pick([1,-1]), dr = r.pick([3,-3,1]), df = r.int(1,2), dd = r.pick([1,2]);
+      const mk = () => ({ n: r.pick([4,5]), r: r.int(0,7), f: r.int(0,2), d: r.int(1,2) });
+      const T = s => ({ n: s.n + dn, r: mod(s.r + dr, 8), f: mod(s.f + df, 3), d: s.d + dd });
+      const a = mk(), c = mk(); c.n = 9 - a.n; c.r = mod(a.r + r.int(2,6), 8); const ans = T(c);
+      return Object.assign({ prompt: 'A est à B ce que C est à…', html: anaWrap(combo(a), combo(T(a)), combo(c)), rule: 'Quatre transformations simultanées', spot: ASP, steps: ['Contour : ' + sg(dn) + ' côté.', 'Flèche : rotation de ' + sg(dr*45) + '°.', 'Remplissage : avance de ' + df + ' dans le cycle vide → grisé → noir.', 'Points : +' + dd + '.'] }, near(r, ans, { n: [ans.n+1, ans.n-1].filter(x => x >= 3), r: [mod(ans.r+2,8), mod(ans.r-2,8), mod(ans.r+4,8)], f: [mod(ans.f+1,3), mod(ans.f+2,3)], d: [ans.d+1, ans.d-1].filter(x => x >= 1 && x <= 5) }, combo)); },
+    r => { const k = r.int(1,3), d = r.pick([1,2,-1]);
+      const T = s => ({ p: mod(s.p + 2*k, 8), q: mod(s.q + 2*k + d, 8), t: mod(s.t + 2*k - d, 8) });
+      const a = { p: r.int(0,7), q: r.int(0,7), t: r.int(0,7) }, c = { p: mod(a.p + 3, 8), q: r.int(0,7), t: r.int(0,7) }, ans = T(c);
+      return Object.assign({ prompt: 'A est à B ce que C est à…', html: anaWrap(multi(a), multi(T(a)), multi(c)), rule: 'Rotation globale + glissements', spot: ASP, steps: ['Toute la grille tourne de ' + k*90 + '° dans le sens horaire.', 'Ensuite le carré glisse de ' + sg(d) + ' case et le cercle pointillé de ' + sg(-d) + '.'] }, near(r, ans, { p: [mod(ans.p+2,8), mod(ans.p-2,8)], q: [mod(ans.q - d,8), mod(ans.q+d,8), mod(ans.q+4,8)], t: [mod(ans.t + d,8), mod(ans.t-d,8), mod(ans.t+4,8)] }, multi)); },
+    r => { const k = r.int(1,3), a = marked(r, 7), c = marked(r, 8); const T = m => mturn(mflip(m), k); const ans = T(c);
+      return Object.assign({ prompt: 'A est à B ce que C est à…', html: anaWrap(mdraw(a), mdraw(T(a)), mdraw(c)), rule: 'Miroir + rotation sur pièce marquée', spot: ASP, steps: ['La pièce est retournée en miroir (gauche / droite).', 'Puis tournée de ' + k*90 + '° dans le sens horaire ; la pastille suit.'] }, qcm(r, mdraw(ans), r.shuffle([mdraw(dotMoved(r, ans)), mdraw(mturn(c, k)), mdraw(mturn(ans, 2)), mdraw(dotMoved(r, ans)), mdraw(mturn(ans, 1))]))); }
+  ];
+
+  /* ---------- Logique déductive experte : placements sous contraintes ---------- */
+  const PEOPLE = ['Alice','Bruno','Chloé','David','Emma','Farid','Gina','Hugo','Inès','Jules'];
+  const perms = n => n === 1 ? [[0]] : perms(n-1).flatMap(p => range(n).map(i => [...p.slice(0,i), n-1, ...p.slice(i)]));
+  const P6 = {}; 
+  function placement(n) {
+    return r => {
+      const who = r.shuffle(PEOPLE).slice(0, n), all = P6[n] || (P6[n] = perms(n));
+      const sol = r.shuffle(range(n)); /* sol[personne] = place */
+      const cands = [];
+      for (const a of range(n)) for (const b of range(n)) if (a !== b) {
+        const A = who[a], B = who[b], g = Math.abs(sol[a] - sol[b]) - 1;
+        if (sol[a] < sol[b]) cands.push({ t: A + ' est quelque part à gauche de ' + B + '.', f: s => s[a] < s[b] });
+        if (a < b) {
+          if (g === 0) cands.push({ t: A + ' et ' + B + ' sont voisins.', f: s => Math.abs(s[a]-s[b]) === 1 });
+          else cands.push({ t: 'Il y a exactement ' + g + ' personne(s) entre ' + A + ' et ' + B + '.', f: s => Math.abs(s[a]-s[b]) === g+1 });
+        }
+      }
+      for (const a of range(n)) { if (sol[a] > 0 && sol[a] < n-1) cands.push({ t: who[a] + ' n’est à aucune extrémité.', f: s => s[a] > 0 && s[a] < n-1 }); }
+      let used = [], left = all;
+      for (const c of r.shuffle(cands)) { const x = left.filter(c.f); if (x.length < left.length) { used.push(c); left = x; } if (left.length === 1) break; }
+      for (let i = used.length - 1; i >= 0; i--) { const t = used.filter((_, j) => j !== i); if (all.filter(s => t.every(c => c.f(s))).length === 1) used = t; }
+      const order = range(n).map(p => who[sol.indexOf(p)]), k = r.int(1, n-2);
+      return Object.assign({ prompt: 'Qui occupe la place n°' + (k+1) + ' en partant de la gauche ?', html: '<p class="passage">' + n + ' personnes sont alignées sur un banc : ' + who.slice().sort().join(', ') + '.</p><ul class="facts">' + used.map(c => '<li>' + c.t + '</li>').join('') + '</ul>', rule: 'Placement sous contraintes (' + n + ')', spot: 'Dessine ' + n + ' cases. Commence par les distances les plus grandes : elles laissent le moins de positions possibles. Puis teste les symétries.', steps: ['Les contraintes n’admettent qu’un seul arrangement : ' + order.join(' | ') + '.', 'Point d’entrée : « ' + used.slice().sort((a, b) => all.filter(a.f).length - all.filter(b.f).length)[0].t + ' » est la contrainte la plus restrictive.', 'Place n°' + (k+1) + ' : ' + order[k] + '.'] }, qcm(r, order[k], r.shuffle(order.filter(x => x !== order[k]))));
+    };
+  }
+
+  /* ---------- Assemblage des niveaux ---------- */
+  const procedural = { num: num3, lettres: let3, alnum: aln3, dominos: dom3, carres: car3, codes: cod3, data: data3, series: ser3, matrices: mat3, spatial: spa3, intrus: int3, analogies: ana3, latin: [V.latinQ(6, 15)], switch: [V.switchQ(4)] };
+  for (const [id, hard] of Object.entries(procedural)) {
+    const c = L.cat(id), old = c.rules;
+    c.rules = { 1: old[2], 2: old[3], 3: hard };
+    c.target = [c.target[1], c.target[2], Math.round(c.target[2] * 1.3 / 5) * 5];
+  }
+  /* Les initiales de jours et de mois sont trop connues : retirées du niveau 1. */
+  L.cat('lettres').rules[1] = L.cat('lettres').rules[1].slice(0, 4);
+  L.cat('latin').rules[1] = [V.latinQ(4, 5)];
+  L.cat('latin').rules[2] = [V.latinQ(5, 9)];
+
+  const shift = c => { c.items = c.items.filter(i => i.level > 1).map(i => Object.assign({}, i, { level: i.level - 1 })); c.target = [c.target[1], c.target[2], Math.round(c.target[2] * 1.3 / 5) * 5]; };
+  const E = (text, answer, why, rule, display, tol) => ({ level: 3, text, answer, why, rule, display, tol });
+  const eni = L.cat('enigmes'); shift(eni);
+  eni.items.push(
+    E('Un fonds investit 100 et récupère 300 au bout de 5 ans. Quel TRI approximatif, en % (entier le plus proche) ?', 25, '3^(1/5) ≈ 1,2457.', 'TRI mental', null, .6),
+    E('A remplit un bassin en 4 h, B en 6 h, et une fuite le vide en 12 h. Tout ouvert, combien d’heures pour le remplir ?', 3, '1/4 + 1/6 − 1/12 = 1/3.', 'Débits'),
+    E('Un prix baisse de 20 %, puis encore de 25 %. De combien de % doit-il remonter pour revenir au départ (1 décimale) ?', 66.7, '0,8 × 0,75 = 0,6 ; 1 / 0,6 = 1,667.', 'Asymétrie des variations', '66,7', .05),
+    E('Deux trains distants de 300 km roulent l’un vers l’autre à 70 et 80 km/h. Une mouche à 120 km/h fait des allers-retours entre eux jusqu’au choc. Distance parcourue en km ?', 240, 'Ils se rencontrent en 2 h ; la mouche vole 2 h.', 'Raccourci temporel'),
+    E('Une famille a deux enfants, dont au moins un garçon. Probabilité que les deux soient des garçons (fraction) ?', 1/3, 'Cas possibles : GG, GF, FG.', 'Probabilité conditionnelle', '1/3'),
+    E('Une urne contient 5 boules rouges et 3 bleues. On en tire 2 sans remise. Probabilité qu’elles soient de la même couleur (fraction) ?', 13/28, '(5×4 + 3×2) / (8×7) = 26/56.', 'Tirage sans remise', '13/28'),
+    E('Combien de diagonales possède un polygone convexe à 20 côtés ?', 170, '20 × 17 / 2.', 'Combinaisons'),
+    E('Quel est le plus petit angle entre les aiguilles à 7 h 40, en degrés ?', 10, 'Minutes à 240°, heures à 230°.', 'Horloge'),
+    E('Un nombre à deux chiffres vaut 4 fois la somme de ses chiffres, et le chiffre des unités dépasse celui des dizaines de 4. Quel est ce nombre ?', 48, '10d + u = 4(d + u) donne u = 2d ; u = d + 4 donne d = 4.', 'Mise en équation'),
+    E('En moyenne, combien de lancers d’une pièce équilibrée faut-il pour obtenir deux faces consécutives ?', 6, 'E = 2 + 4 par états successifs.', 'Espérance'),
+    E('Une société croît de 10 % par an. En combien d’années entières dépasse-t-elle le triple de son CA initial ?', 12, '1,1^11 ≈ 2,85 ; 1,1^12 ≈ 3,14.', 'Composition'),
+    E('Dans un groupe de 100, 70 parlent anglais, 60 espagnol, 50 allemand. Quel est le nombre minimal de personnes parlant les trois ?', 0, 'La somme 180 permet 80 personnes à deux langues et 20 à une seule.', 'Bornes d’ensembles'));
+  const eniMake = eni.make;
+  eni.make = (it, r) => { const q = eniMake(it, r); if (it.level === 3 && (it.display !== undefined || it.tol !== undefined)) { if (it.display) q.display = it.display; if (it.tol) q.tol = it.tol; } return q; };
+
+  const verbal = L.cat('verbal'); shift(verbal);
+  const W = (text, claim, a, why) => ({ level: 3, text, claim, a, why });
+  const U1 = 'Une société n’est éligible au fonds que si elle réalise au moins 30 millions d’euros de chiffre d’affaires et dégage un EBITDA positif. Certaines sociétés éligibles sont écartées pour des raisons sectorielles. L’an dernier, aucune société de la santé n’a été écartée pour ce motif.';
+  const U2 = 'Entre 2023 et 2025, la part de marché d’un fabricant est passée de 18 % à 15 %. Sur la période, ses ventes en volume ont augmenté. Le prix moyen pratiqué par l’ensemble du secteur a, lui, baissé.';
+  const U3 = 'La direction affirme que la réorganisation sera abandonnée à moins que deux conditions soient réunies : l’accord du conseil et un financement confirmé. Le conseil a donné son accord en juin. La réorganisation a finalement été abandonnée en septembre.';
+  verbal.items.push(
+    W(U1,'Une société de 45 millions de chiffre d’affaires avec un EBITDA positif est forcément éligible.',2,'Les deux critères sont nécessaires ; rien ne dit qu’ils suffisent.'),
+    W(U1,'Une société à EBITDA négatif ne peut pas être éligible.',0,'« Que si… et » : chaque critère est nécessaire.'),
+    W(U1,'L’an dernier, toutes les sociétés de santé éligibles ont été retenues.',2,'Elles n’ont pas été écartées pour motif sectoriel ; d’autres motifs restent possibles.'),
+    W(U2,'Le marché total en volume a progressé plus vite que les ventes en volume du fabricant.',2,'La part de marché n’est pas précisée en volume ou en valeur.'),
+    W(U2,'Le chiffre d’affaires du fabricant a baissé sur la période.',2,'Le prix du fabricant et la taille du marché ne sont pas donnés.'),
+    W(U2,'Les ventes en volume du fabricant ont reculé entre 2023 et 2025.',1,'Le texte indique une hausse.'),
+    W(U3,'Le financement n’a pas été confirmé.',2,'Réunir les conditions évite l’abandon obligatoire, sans interdire d’abandonner pour une autre raison.'),
+    W(U3,'Sans financement confirmé, la direction annonce que la réorganisation sera abandonnée.',0,'« À moins que » les deux conditions soient réunies.'),
+    W(U3,'Le conseil a refusé la réorganisation.',1,'Il a donné son accord en juin.'));
+
+  const ded = L.cat('deduction');
+  const syl = ded.items.filter(i => i.syl);
+  ded.items = [
+    ...syl.filter(i => i.level === 2).map(i => ({ level: 1, syl: i.syl })), ...gen(18, () => ({ level: 1 })),
+    ...syl.filter(i => i.level === 3).map(i => ({ level: 2, syl: i.syl })), ...gen(22, () => ({ level: 2 })),
+    ...gen(30, () => ({ level: 3 }))
+  ];
+  const dedMake = ded.make;
+  ded.make = (it, r) => it.syl ? dedMake(it, r) : placement(it.level + 4)(r);
+  ded.target = [60, 90, 130];
+
+  L.cat('codes').group = 'Déduction';
+
+  /* Les cinq grandes familles, dans l'ordre d'affichage. */
+  L.families = [
+    { id: 'suites', name: 'Suites', group: 'Suites', blurb: 'Nombres, lettres, alphanumériques, dominos.', glyph: '2 · 6 · 12 · ?' },
+    { id: 'chiffres', name: 'Chiffres', group: 'Chiffres', blurb: 'Carrés logiques, données, énigmes.', glyph: '% × ÷' },
+    { id: 'formes', name: 'Formes', group: 'Formes', blurb: 'Séries, matrices, rotation, intrus, analogies.', glyph: '▲ ◼ ● ?' },
+    { id: 'deduction', name: 'Déduction', group: 'Déduction', blurb: 'Grilles, opérateurs, codes, logique.', glyph: 'A ⇒ B' },
+    { id: 'verbal', name: 'Verbal', group: 'Verbal', blurb: 'Vrai, faux ou impossible à dire.', glyph: 'V / F / ?' }
+  ];
+  L.family = c => L.families.find(f => f.group === c.group);
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Contenu des cours : une fiche par typologie + panorama et réflexes. */
+(function (L) {
+  const C = (where, what, steps, traps) => ({ where, what, steps, traps });
+  L.courses = {
+    num: C('Tests de logique numérique, tests psychotechniques français.', 'Une règle relie les termes. Il faut la trouver puis produire le terme manquant, sans aide.', ['Écarts entre voisins.', 'Si irréguliers : écarts des écarts.', 'Si croissance forte : quotients, puis « × a + b ».', 'Si zigzag ou suite longue : un terme sur deux.', 'Si rien : somme ou produit des précédents, carrés, cubes, premiers, somme des chiffres.'], ['Valider une règle sur deux écarts seulement. Teste-la sur toute la suite.', 'Rester plus de 60 s sur la même hypothèse.']),
+    lettres: C('Tests psychotechniques français.', 'Même logique que les suites numériques, appliquée aux rangs de l’alphabet.', ['Note le rang sous chaque lettre.', 'Calcule les sauts, en pensant à la boucle Z → A.', 'Groupes de lettres : résous colonne par colonne.', 'Aucune régularité : initiales d’une liste connue.'], ['Oublier la boucle après Z.', 'Se tromper d’un rang : mémorise E5, J10, O15, T20, Y25.']),
+    alnum: C('Tests psychotechniques français.', 'Lettres et nombres évoluent ensemble ou séparément.', ['Sépare les composantes.', 'Résous chacune.', 'Si un nombre résiste, compare-le au rang de la lettre (×2, ×3, carré, somme).'], ['Chercher une règle globale avant d’avoir isolé les composantes.']),
+    dominos: C('Tests psychotechniques français (héritiers du D48).', 'Chaque domino porte deux valeurs de 0 à 6 qui bouclent.', ['Ligne du haut seule.', 'Ligne du bas seule.', 'Lien haut-bas, diagonales.', 'Un domino sur deux, puis lecture en serpent.'], ['Oublier que 6 + 1 = 0.']),
+    carres: C('Tests de logique numérique.', 'Une opération relie les nombres de chaque ligne ou colonne.', ['Additionne chaque ligne complète.', 'Teste +, ×, puis ± constante.', 'Teste les carrés.', 'Passe en colonnes.'], ['Valider une règle sur une seule ligne.']),
+    codes: C('Tests de raisonnement et d’attention.', 'Deux mots codés donnent la clé. Applique-la au troisième.', ['Aligne mot et code.', 'Note le décalage sous chaque lettre.', 'Constant, alterné, croissant ?', 'Sinon : miroir (somme 27) ou mot inversé.'], ['Appliquer la clé dans le mauvais sens.']),
+    data: C('SHL, SOVA et la plupart des tests de cabinets et banques. Calculatrice généralement admise sur ces formats : vérifie ton invitation.', 'Lire un tableau et calculer vite et juste.', ['Lis la question en premier.', 'Repère unité, année, base.', 'Estime l’ordre de grandeur.', 'Calcule, puis contrôle le signe.'], ['Confondre points et pourcentage.', 'Moyenne simple de taux.', 'Mauvaise base de calcul.']),
+    series: C('SHL Inductive, SOVA logique, Aon.', 'Une suite d’images évolue selon une ou plusieurs règles.', ['Liste les attributs : forme, nombre, fond, orientation, position.', 'Résous un attribut.', 'Élimine les propositions incompatibles.', 'Passe à l’attribut suivant seulement si nécessaire.'], ['Vouloir tout résoudre d’un coup.']),
+    matrices: C('Matrices progressives (type Raven), tests inductifs.', 'La 9e case découle des règles de lignes et colonnes.', ['Lis les lignes.', 'Vérifie les colonnes.', 'Attributs distribués : un de chaque par ligne.', 'Traits : superposition, intersection, OU exclusif.'], ['Choisir la case qui « ressemble » sans vérifier chaque attribut.']),
+    spatial: C('Tests de raisonnement spatial.', 'Reconnaître la même pièce après rotation, et écarter les miroirs.', ['Choisis un repère sur la pièce.', 'Décris la pièce dans le sens horaire.', 'Vérifie le même ordre sur chaque proposition.'], ['Accepter un miroir : l’ordre y est inversé.']),
+    intrus: C('Tests d’abstraction.', 'Trois figures partagent une propriété.', ['Compare les comptages.', 'Compare les relations intérieur / extérieur.', 'Teste la chiralité (miroir).'], ['Se laisser distraire par un attribut qui varie sur les quatre.']),
+    analogies: C('Tests d’abstraction.', 'Identifier la transformation A → B et la reproduire sur C.', ['Énonce la transformation en une phrase.', 'Applique-la à C mentalement.', 'Cherche ensuite la proposition.'], ['Partir des propositions, ce qui biaise le raisonnement.']),
+    latin: C('Aon / cut-e scales lst et tests déductifs similaires.', 'Grille où chaque symbole apparaît une fois par ligne et par colonne.', ['Barre les symboles de la ligne et de la colonne.', 'S’il reste plusieurs candidats, résous une case voisine forcée.', 'Ne remplis que le nécessaire.'], ['Compléter toute la grille : seul « ? » compte.']),
+    switch: C('Aon / cut-e scales sx et tests déductifs similaires.', 'Un code réordonne quatre symboles. Il faut trouver le code manquant.', ['Le chiffre en position n = position d’entrée qui vient en n.', 'Applique les codes connus depuis le haut.', 'Remonte les codes connus depuis le bas.', 'Compare autour de « ? ».'], ['Inverser le sens de lecture du code.']),
+    deduction: C('Tests de logique verbale, brainteasers d’entretien.', 'Tirer uniquement les conclusions nécessaires.', ['« Si A alors B » : seule la contraposée est garantie.', '« Certains » ne se généralise pas.', 'Classements : écris la chaîne.', 'Menteurs : suppose, puis cherche la contradiction.'], ['La réciproque : « B donc A » est faux en général.']),
+    verbal: C('SHL, Aon et autres tests verbaux. Format courant chez les banques.', 'Juger une affirmation à partir d’un texte seul.', ['Lis l’affirmation.', 'Localise la preuve.', 'Pas de preuve ni de contradiction : impossible à dire.'], ['Utiliser ses connaissances.', 'Traiter les absolus (tous, aucun) trop vite.']),
+    enigmes: C('Entretiens de conseil et de finance (brainteasers), tests de réflexion cognitive.', 'Questions courtes où l’intuition trompe.', ['Reformule.', 'Pose une équation.', 'Vérifie la réponse dans l’énoncé.'], ['Répondre en 3 secondes.'])
+  };
+  const A = (u, t) => '<a href="' + u + '" target="_blank" rel="noopener">' + t + '</a>';
+  L.panorama = () => '<p class="mute">Recherche faite le 3 décembre 2026. La plupart des sources sont des sites de préparation, pas les cabinets : ton e-mail d’invitation fait foi.</p>' +
+    '<div class="scroll"><table><thead><tr><th>Employeur ou éditeur</th><th style="text-align:left">Format rapporté</th><th style="text-align:left">À travailler ici</th></tr></thead><tbody>' + [
+      ['McKinsey (Solve)', 'Mini-jeux de simulation, environ 60 à 85 min selon la version', 'Non reproduit ici. Données chiffrées utiles en complément.'],
+      ['BCG (Casey)', 'Étude de cas via chatbot ; certains postes ont un test cognitif', 'Raisonnement numérique, déduction'],
+      ['Bain (SOVA ou TestGorilla)', 'SOVA : environ 15 questions numériques (18 min) et 15 logiques (15 min), surtout des figures', 'Données, séries de figures, matrices'],
+      ['Autres cabinets de stratégie', 'Séries chronométrées de type SHL, environ 1 à 1,5 min par question', 'Données, verbal, logique'],
+      ['SHL inductif', 'Souvent 24 questions en 25 min', 'Séries, matrices, intrus'],
+      ['Aon / cut-e', 'Modules courts, généralement moins de 15 min', 'Grilles déductives, switch'],
+      ['Banques d’investissement', 'Numérique, verbal, inductif (SHL, Aon selon la maison)', 'Données, verbal, séries'],
+      ['Boutiques M&A', 'Très variable, parfois aucun test en ligne : demande au recruteur', 'Données, énigmes, suites']
+    ].map(r => '<tr><td>' + r[0] + '</td><td style="text-align:left">' + r[1] + '</td><td style="text-align:left">' + r[2] + '</td></tr>').join('') + '</tbody></table></div>' +
+    '<p class="small mute">Suites de chiffres, lettres et dominos : surtout des tests psychotechniques français ; rarement cités pour les MBB.</p>' +
+    '<h3>Sources</h3><ul class="small"><li>' + A('https://www.roadtooffer.com/blog/aptitude-test-consulting-guide', 'Road to Offer : tests des cabinets') + '</li><li>' + A('https://strategycase.com/bain-sova-test/', 'StrategyCase : Bain SOVA') + '</li><li>' + A('https://www.assessmentday.co.uk/shl-inductive-reasoning-test.htm', 'AssessmentDay : SHL inductif') + '</li><li>' + A('https://practicetestgeeks.com/cut-e-test', 'PracticeTestGeeks : Aon / cut-e') + '</li><li>' + A('https://www.hackingthecaseinterview.com/pages/mckinsey-digital-assessment', 'Hacking the Case Interview : McKinsey Solve') + '</li><li>' + A('https://www.blog-rh.com/tests-de-recrutement/test-logique/', 'Blog RH : tests de logique') + '</li></ul>';
+  L.reflexes = () => {
+    const t = (head, rows) => '<div class="scroll"><table><tbody><tr><th>' + head + '</th>' + rows.map(r => '<th>' + r[0] + '</th>').join('') + '</tr><tr><td></td>' + rows.map(r => '<td>' + r[1] + '</td>').join('') + '</tr></tbody></table></div>';
+    const al = a => Array.from({ length: 13 }, (_, i) => [L.chr(a + i), a + i]);
+    return '<h3>Alphabet</h3>' + t('Lettre / rang', al(1)) + t('Lettre / rang', al(14)) + '<p class="small mute">Miroir : rang + rang symétrique = 27.</p>' +
+      '<h3>Carrés</h3>' + t('n / n²', Array.from({ length: 13 }, (_, i) => [i + 4, (i + 4) ** 2])) +
+      '<h3>Cubes et puissances de 2</h3>' + t('n / n³', Array.from({ length: 9 }, (_, i) => [i + 1, (i + 1) ** 3])) + t('n / 2ⁿ', Array.from({ length: 10 }, (_, i) => [i + 1, 2 ** (i + 1)])) +
+      '<h3>Nombres premiers</h3><p>2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97</p>' +
+      '<h3>Fractions en pourcentages</h3>' + t('Fraction', [['1/3','33,3'],['1/6','16,7'],['1/7','14,3'],['1/8','12,5'],['1/9','11,1'],['1/11','9,1'],['1/12','8,3']]) +
+      '<h3>Gestion du temps</h3><ol><li>Budget par question = temps total / nombre de questions.</li><li>À 1,5 fois le budget, réponds au mieux et avance.</li><li>Ici, aucune pénalité pour une erreur : ne laisse rien vide.</li></ol>';
+  };
+})(window.LAB);
+
+</script>
+<script>
+/* Progression enregistrée dans le navigateur (localStorage). */
+(function (L) {
+  const KEY = 'case-manquante.v1';
+  L.BANK = 2;
+  const empty = () => ({ name: '', attempts: [], sessions: [] });
+  let data = empty();
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.attempts)) data = Object.assign(empty(), s); } catch (e) {}
+  let persisted = true;
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { persisted = false; } };
+  const valid = d => d && Array.isArray(d.attempts) && Array.isArray(d.sessions) &&
+    d.attempts.every(a => typeof a.id === 'string' && typeof a.cat === 'string' && typeof a.t === 'number' && typeof a.date === 'number' && typeof a.target === 'number' && /^[a-z]+:\d+:\d+$/.test(a.id) && typeof a.rule === 'string') &&
+    d.sessions.every(s => typeof s.sid === 'string' && ['ok','total','date','dur'].every(k => typeof s[k] === 'number'));
+  L.store = {
+    get data() { return data; }, get persisted() { return persisted; }, save,
+    add(a) { data.attempts.push(a); save(); },
+    addSession(s) { data.sessions.push(s); save(); },
+    reset() { data = empty(); save(); },
+    parse(text) { const d = JSON.parse(text); if (!valid(d)) throw new Error('format'); return Object.assign(empty(), d); },
+    merge(d) {
+      const seen = new Set(data.attempts.map(a => a.id + '|' + a.date));
+      d.attempts.forEach(a => { if (!seen.has(a.id + '|' + a.date)) data.attempts.push(a); });
+      const s = new Set(data.sessions.map(x => x.sid));
+      d.sessions.forEach(x => { if (!s.has(x.sid)) data.sessions.push(x); });
+      data.attempts.sort((a, b) => a.date - b.date); save();
+    },
+    /* Dernier essai par question, pour la version actuelle de la banque uniquement. */
+    last() { const m = {}; data.attempts.forEach(a => { if (a.v === L.BANK) m[a.id] = a; }); return m; }
+  };
+})(window.LAB);
+
+</script>
+<script>
+/* Navigation, sessions d'entraînement et tests blancs. */
+(function (L) {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const app = $('#app');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const clock = ms => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  Object.assign(L, { $, $$, app, esc, clock });
+
+  const VIS = ['series','matrices','intrus','analogies','spatial'];
+  const SEQ = ['num','lettres','alnum','dominos','carres','codes'];
+  const EXAMS = [
+    { id: 'warm', name: 'Format court', desc: '12 questions expertes mélangées, 10 minutes.', parts: [{ n: 12, min: 10, cats: ['num','lettres','series','matrices','data','deduction'] }] },
+    { id: 'conseil', name: 'Complet conseil et M&A', desc: '30 questions, 30 minutes, toutes familles.', parts: [{ n: 30, min: 30, cats: ['num','series','matrices','data','deduction','verbal','latin','switch','carres','enigmes'] }] },
+    { id: 'bain', name: 'Format proche Bain SOVA', desc: '15 numériques en 18 min puis 15 logiques en 15 min.', parts: [{ name: 'Numérique', n: 15, min: 18, cats: ['data'] }, { name: 'Logique', n: 15, min: 15, cats: ['series','matrices'] }] },
+    { id: 'inductif', name: 'Logique abstraite (type SHL)', desc: '24 questions de figures, 25 minutes.', parts: [{ n: 24, min: 25, cats: VIS }] },
+    { id: 'suites', name: 'Suites sans calculatrice', desc: '20 questions à réponse libre, 15 minutes.', parts: [{ n: 20, min: 15, cats: SEQ }] },
+    { id: 'sprint', name: 'Sprint 6 minutes', desc: 'Le plus de grilles et d’opérateurs possible (esprit Aon).', parts: [{ n: 60, min: 6, cats: ['latin','switch'], open: true }] }
+  ];
+
+  /* Tire des questions en privilégiant celles jamais vues, réparties entre catégories. */
+  function draw(cats, levels, n) {
+    const last = L.store.last(), r = L.rng(Date.now() + ':' + Math.random());
+    const pools = cats.map(c => {
+      const all = levels.flatMap(lv => Array.from({ length: L.bankSize(L.cat(c), lv) }, (_, i) => [c, lv, i + 1]));
+      return r.shuffle(all).sort((a, b) => (last[a.join(':')] ? last[a.join(':')].date : 0) - (last[b.join(':')] ? last[b.join(':')].date : 0));
+    });
+    const out = [], order = r.shuffle(pools);
+    for (let k = 0; out.length < n && order.some(p => p.length); k++) { const p = order[k % order.length]; if (p.length) out.push(p.shift()); }
+    return r.shuffle(out);
+  }
+
+  let S = null, timer = null;
+  function saveSession() {
+    if (!S || S.saved) return;
+    const exam = S.mode === 'exam', log = S.log.filter(x => !x.timeout), total = exam ? S.total : log.length;
+    if (!total) return;
+    S.saved = true;
+    L.store.addSession({ sid: S.sid, mode: S.mode, label: S.label, date: Date.now(), ok: log.filter(x => x.a.ok).length, total, answered: log.length, dur: exam ? S.used : log.reduce((s, x) => s + x.a.t, 0) });
+  }
+  /* Quitter un entraînement l'enregistre ; quitter un test blanc l'annule. */
+  function stop() { if (S && S.mode === 'train') saveSession(); clearInterval(timer); timer = null; S = null; document.body.classList.remove('exam'); }
+
+  function startTraining(refs, label, endless) {
+    stop();
+    S = { mode: 'train', sid: 's' + Date.now(), refs, label, endless, i: 0, log: [] };
+    go('session');
+  }
+  function startExam(preset) {
+    stop();
+    S = { mode: 'exam', sid: 'e' + Date.now(), preset, label: preset.name, part: -1, log: [] };
+    go('session');
+  }
+  L.startTraining = startTraining;
+
+  function nextPart() {
+    S.part++;
+    const p = S.preset.parts[S.part];
+    if (!p) return finish();
+    S.refs = draw(p.cats, [3], p.n);
+    S.i = 0; S.ready = false;
+    showBrief();
+  }
+  function showBrief() {
+    const p = S.preset.parts[S.part];
+    app.innerHTML = '<div class="question card center"><h2 style="margin-top:0">' + S.preset.name + (p.name ? ' : partie ' + p.name.toLowerCase() : '') + '</h2><p style="margin:auto">' + (p.open ? 'Autant de questions que possible' : S.refs.length + ' questions') + ' en ' + p.min + ' minutes. Pas de correction pendant le test, pas de retour en arrière. Aucune pénalité pour une erreur.</p>' +
+      '<p class="small mute" style="margin:10px auto">' + (p.cats.includes('data') ? 'Calculatrice admise pour les tableaux. Brouillon autorisé.' : 'Sans calculatrice. Brouillon autorisé.') + '</p><div class="row center"><button class="primary" id="go">Lancer le chronomètre</button><a class="btn" href="#play">Annuler</a></div></div>';
+    $('#go').onclick = () => { S.ready = true; S.deadline = Date.now() + p.min * 60000; document.body.classList.add('exam'); timer = setInterval(tick, 250); showQuestion(); };
+    $('#go').focus();
+  }
+
+  function tick() {
+    if (!S) return;
+    const el = $('#clock');
+    if (S.mode === 'exam') {
+      const left = S.deadline - Date.now();
+      if (el) { el.textContent = clock(left); el.classList.toggle('over', left < 60000); }
+      if (left <= 0) { record(null, true); endPart(); }
+    } else if (!S.done) {
+      const t = elapsed();
+      if (el) { el.textContent = clock(t); el.classList.toggle('over', t > S.q.target * 1000); }
+    }
+  }
+  const elapsed = () => Date.now() - S.t0 - S.hidden - (S.hiddenAt ? Date.now() - S.hiddenAt : 0);
+  document.addEventListener('visibilitychange', () => {
+    if (!S || S.mode !== 'train' || S.done) return;
+    if (document.hidden) S.hiddenAt = Date.now(); else if (S.hiddenAt) { S.hidden += Date.now() - S.hiddenAt; S.hiddenAt = 0; }
+  });
+
+  function showQuestion() {
+    const [c, lv, n] = S.refs[S.i], q = L.build(c, lv, n), cat = L.cat(c), exam = S.mode === 'exam';
+    Object.assign(S, { q, t0: Date.now(), hidden: 0, hiddenAt: 0, done: false });
+    const open = exam && S.preset.parts[S.part].open;
+    const count = S.endless || open ? 'Question ' + (S.i + 1) : 'Question ' + (S.i + 1) + ' sur ' + S.refs.length;
+    let input = '';
+    if (q.kind === 'qcm') input = '<div class="choices">' + q.choices.map((ch, i) => { const text = !ch.startsWith('<svg') && cat.id !== 'switch'; return '<button class="choice' + (text ? ' text' : '') + '" data-i="' + i + '" aria-label="Proposition ' + (i + 1) + '"><kbd>' + (i + 1) + '</kbd>' + (cat.id === 'switch' ? '<span class="op">' + ch + '</span>' : ch) + '</button>'; }).join('') + '</div>';
+    else if (q.kind === 'domino') input = '<form class="answer"><label>Haut<input class="pip" id="a0" inputmode="numeric" maxlength="1" autocomplete="off"></label><label>Bas<input class="pip" id="a1" inputmode="numeric" maxlength="1" autocomplete="off"></label><button class="primary">Valider</button></form>';
+    else input = '<form class="answer"><input id="a0" aria-label="Ta réponse" inputmode="' + (q.inputmode || 'text') + '" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Réponse"><button class="primary">Valider</button></form>';
+    app.innerHTML = '<div class="question fam-' + L.family(cat).id + '"><div class="bar"><div><b>' + (exam ? S.label : cat.name) + '</b><div class="small mute">' + count + (exam ? '' : ', niveau ' + lv + ', cible ' + q.target + ' s') + '</div></div><div class="clock" id="clock" aria-label="' + (exam ? 'Temps restant' : 'Temps sur la question') + '">' + (exam ? clock(S.deadline - Date.now()) : '0:00') + '</div><button id="quit" class="danger">' + (exam ? 'Abandonner' : 'Terminer') + '</button></div>' +
+      (S.endless || open ? '' : '<div class="progress"><i style="width:' + (S.i / S.refs.length * 100) + '%"></i></div>') +
+      '<div class="card stage"><p class="prompt">' + q.prompt + '</p>' + q.html + input + '<div class="row center"><button id="skip">' + (exam ? 'Passer' : 'Je ne sais pas') + '</button></div></div><div id="fb" aria-live="polite"></div></div>';
+    $$('.choice').forEach(b => b.onclick = () => answer(+b.dataset.i));
+    const f = $('form.answer');
+    if (f) {
+      f.onsubmit = e => { e.preventDefault(); const v = $$('input', f).map(x => x.value.trim()); if (v.some(x => !x)) { $$('input', f).find(x => !x.value.trim()).focus(); return; } answer(q.kind === 'domino' ? v : v[0]); };
+      $('#a0').focus({ preventScroll: true });
+      if (q.kind === 'domino') $('#a0').oninput = () => { if ($('#a0').value) $('#a1').focus(); };
+    }
+    $('#skip').onclick = () => answer(null);
+    $('#quit').onclick = e => {
+      if (!exam) return summary();
+      if (e.target.dataset.sure) { stop(); go('play'); } else { e.target.dataset.sure = 1; e.target.textContent = 'Confirmer l’abandon'; }
+    };
+    window.scrollTo(0, 0);
+    if (!exam) { clearInterval(timer); timer = setInterval(tick, 250); }
+  }
+
+  function record(given, timeout) {
+    if (S.done) return null;
+    S.done = true;
+    const q = S.q, ok = L.check(q, given);
+    const a = { id: q.id, cat: q.cat, level: q.level, rule: q.rule, ok, skip: given == null, t: Math.max(200, elapsed()), target: q.target, v: L.BANK, mode: S.mode, sid: S.sid, date: Date.now() };
+    /* Une question coupée par la fin du temps ne compte pas dans les statistiques. */
+    if (!timeout) L.store.add(a);
+    S.log.push({ q, given, a, timeout });
+    return a;
+  }
+  function answer(given) {
+    const a = record(given);
+    if (!a) return;
+    if (S.mode === 'exam') return advance();
+    clearInterval(timer);
+    const q = S.q;
+    $$('.answer input, .answer button, #skip, .choice').forEach(x => x.disabled = true);
+    if (q.kind === 'qcm') { const bs = $$('.choice'); bs[q.correct].classList.add('good'); if (given != null && !a.ok) bs[given].classList.add('bad'); }
+    const slow = a.t > q.target * 1000;
+    const last = !S.endless && S.i === S.refs.length - 1;
+    $('#fb').innerHTML = '<div class="fb ' + (a.ok ? 'ok' : 'ko') + '"><h3>' + (a.ok ? 'Juste en ' + clock(a.t) + (slow ? ', au-dessus de la cible' : '') : (given == null ? 'Voici la solution' : 'Faux') + ' (' + clock(a.t) + ')') + '</h3>' +
+      (a.ok ? '<details><summary>Voir la logique</summary>' + explain(q, given, true) + '</details>' : explain(q, given)) +
+      '<div class="row" style="margin-top:16px"><button class="primary" id="next">' + (last ? 'Voir le bilan' : 'Question suivante') + '</button></div><details><summary>Rappel du cours</summary><ol>' + L.courses[q.cat].steps.map(s => '<li>' + s + '</li>').join('') + '</ol><p><b>Pièges.</b> ' + L.courses[q.cat].traps.join(' ') + '</p></details></div>';
+    $('#next').onclick = advance;
+    $('#next').focus({ preventScroll: true });
+    $('#fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  const shownAnswer = q => q.kind === 'qcm' ? q.choices[q.correct] : q.kind === 'domino' ? q.answer[0] + ' en haut, ' + q.answer[1] + ' en bas' : (q.display || (typeof q.answer === 'number' ? L.fr(q.answer) : q.answer));
+  const shownGiven = (q, g) => g == null ? 'aucune' : q.kind === 'qcm' ? q.choices[g] : q.kind === 'domino' ? esc(g[0]) + ' en haut, ' + esc(g[1]) + ' en bas' : esc(g);
+  function inline(v) { return String(v).startsWith('<svg') ? '<span class="cell" style="display:inline-grid;vertical-align:middle">' + v + '</span>' : '<b>' + v + '</b>'; }
+  function explain(q, given, brief) {
+    const cat = L.cat(q.cat);
+    return (brief ? '' : '<p>Ta réponse : ' + inline(shownGiven(q, given)) + ' &nbsp; Bonne réponse : ' + inline(shownAnswer(q)) + '</p>') +
+      '<h4>La logique</h4><ol>' + q.steps.map(s => '<li>' + s + '</li>').join('') + '</ol>' +
+      '<h4>Typologie : ' + q.rule + '</h4><p><b>Comment la repérer.</b> ' + q.spot + '</p><p class="mute"><b>Méthode pour « ' + cat.name.toLowerCase() + ' ».</b> ' + cat.reflex + '</p>';
+  }
+  function advance() {
+    S.i++;
+    if (S.endless && S.i >= S.refs.length) S.refs.push(...draw(S.endless.cats, S.endless.levels, 20));
+    if (S.i < S.refs.length) return showQuestion();
+    S.mode === 'exam' ? endPart() : summary();
+  }
+  function endPart() {
+    clearInterval(timer); timer = null;
+    const p = S.preset.parts[S.part];
+    S.total = (S.total || 0) + (p.open ? S.log.filter(x => x.part === undefined && !x.timeout).length : S.refs.length);
+    S.log.forEach(x => { if (x.part === undefined) x.part = S.part; });
+    S.used = (S.used || 0) + Math.min(p.min * 60000, p.min * 60000 - (S.deadline - Date.now()));
+    nextPart();
+  }
+  function finish() { summary(); }
+
+  function summary() {
+    if (!S) return go('play');
+    clearInterval(timer); timer = null; document.body.classList.remove('exam');
+    const exam = S.mode === 'exam', log = S.log.filter(x => !x.timeout), ok = log.filter(x => x.a.ok).length;
+    const total = exam ? S.total : log.length;
+    if (!total) { stop(); return go('play'); }
+    const mean = log.length ? log.reduce((s, x) => s + x.a.t, 0) / log.length : 0;
+    saveSession();
+    const by = {}; log.forEach(x => { const b = by[x.q.cat] || (by[x.q.cat] = [0, 0, 0]); b[0] += x.a.ok; b[1]++; b[2] += x.a.t; });
+    const review = S.log.filter(x => !x.a.ok);
+    const done = S;
+    stop(); S = null;
+    app.innerHTML = '<h1>' + ok + ' / ' + total + '</h1><p>' + done.label + '. ' + Math.round(ok / total * 100) + ' % de réussite, ' + log.length + ' question(s) traitée(s)' + (log.length ? ', ' + clock(mean) + ' en moyenne.' : '.') + (total > log.length ? ' ' + (total - log.length) + ' non traitée(s), comptée(s) comme manquées.' : '') + '</p>' +
+      '<div class="card scroll"><table><thead><tr><th>Famille</th><th>Réussite</th><th>Temps moyen</th></tr></thead><tbody>' + Object.entries(by).map(([c, b]) => '<tr><td>' + L.cat(c).name + '</td><td>' + b[0] + ' / ' + b[1] + '</td><td>' + clock(b[2] / b[1]) + '</td></tr>').join('') + '</tbody></table></div>' +
+      '<div class="row" style="margin:18px 0"><a class="btn primary" href="#play">Nouvelle session</a><a class="btn" href="#stats">Voir les analytics</a></div>' +
+      (review.length ? (exam ? '<details id="corr"><summary>Voir la correction des ' + review.length + ' question(s) manquée(s)</summary>' : '<h2>À revoir</h2><div>') + review.map(x => '<details><summary>' + L.cat(x.q.cat).name + ' : ' + x.q.rule + ' (' + (x.timeout ? 'temps écoulé' : clock(x.a.t)) + ')</summary><div class="card stage fam-' + L.family(L.cat(x.q.cat)).id + '" style="margin-top:10px"><p class="prompt">' + x.q.prompt + '</p>' + x.q.html + explain(x.q, x.given) + '</div></details>').join('') + (exam ? '</details>' : '</div>') : '');
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (!S || !S.q || S.done || S.q.kind !== 'qcm' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const b = $$('.choice')[+e.key - 1];
+    if (b) { e.preventDefault(); b.click(); }
+  });
+
+  /* ---------- Vues ---------- */
+  function home() {
+    const a = L.store.data.attempts, total = L.categories.reduce((s, c) => s + [1,2,3].reduce((x, l) => x + L.bankSize(c, l), 0), 0);
+    app.innerHTML = '<section class="hero"><h1>Trouve la case manquante.</h1><p>' + total.toLocaleString('fr-FR') + ' exercices corrigés, ' + L.categories.length + ' familles, chronométrés. Pour les tests d’entrée en conseil et en M&amp;A.</p>' +
+      '<div class="tiles"><span class="tile">2</span><span class="tile">6</span><span class="tile">12</span><span class="tile">20</span><span class="tile">30</span><input class="tile" id="demo" aria-label="Essaie : quel est le terme suivant ?" placeholder="?" inputmode="numeric" autocomplete="off"></div><p class="small mute" id="demomsg">Essaie directement : quel est le terme suivant ?</p></section>' +
+      '<div class="doors"><a class="door play" href="#play"><b>Play</b><span>Entraînement corrigé ou test blanc en conditions réelles.</span></a><a class="door learn" href="#cours"><b>Cours</b><span>Méthodes, typologies illustrées, formats des employeurs.</span></a></div>' +
+      (a.length ? '<p style="margin-top:22px">' + a.length + ' réponses enregistrées, ' + Math.round(a.filter(x => x.ok).length / a.length * 100) + ' % de réussite. <a href="#stats">Voir le détail</a></p>' : '');
+    $('#demo').oninput = e => { const w = e.target.value.trim() === '42'; e.target.classList.toggle('won', w); $('#demomsg').textContent = w ? 'Juste : les écarts (4, 6, 8, 10, 12) augmentent de 2.' : 'Essaie directement : quel est le terme suivant ?'; };
+  }
+
+  const groups = () => L.families.map(f => f.group);
+  const catsOf = f => L.categories.filter(c => c.group === f.group);
+  const LEVELS = [['Standard', 'Le socle, déjà exigeant.'], ['Difficile', 'Plusieurs règles à combiner.'], ['Expert', 'Le niveau des tests blancs.']];
+  const crumbs = list => '<p class="crumbs">' + list.map(([t, h]) => h ? '<a href="#' + h + '">' + t + '</a>' : '<span>' + t + '</span>').join(' / ') + '</p>';
+  function play() {
+    app.innerHTML = '<h1>Play</h1><div class="modes"><a class="mode training" href="#train"><b>Entraînement libre</b><span>Combine les thèmes. Correction expliquée après chaque erreur.</span></a><a class="mode exam-mode" href="#exam"><b>Test blanc</b><span>Niveau expert, temps limité, aucune explication pendant l’épreuve.</span></a></div>' +
+      '<h2>Banques</h2><div class="families">' + L.families.map(f => '<a class="fambox fam-' + f.id + '" href="#fam-' + f.id + '"><i aria-hidden="true">' + f.glyph + '</i><b>' + f.name + '</b><span>' + f.blurb + '</span></a>').join('') + '</div>';
+  }
+  /* Famille -> type -> niveau -> lancement. */
+  function famille(id) {
+    const f = L.families.find(x => x.id === id); if (!f) return play();
+    const list = catsOf(f); if (list.length === 1) return niveau(list[0].id);
+    app.innerHTML = '<div class="fam-' + f.id + '">' + crumbs([['Play', 'play'], [f.name]]) + '<h1>' + f.name + '</h1><p>Quel type ?</p><div class="types">' + list.map(c => '<a class="typebox" href="#niveau-' + c.id + '"><b>' + c.name + '</b><span>' + c.blurb + '</span></a>').join('') + '<a class="typebox all" href="#niveau-mix_' + f.id + '"><b>Tout mélangé</b><span>Tous les types de la famille.</span></a></div></div>';
+  }
+  function niveau(id) {
+    const mix = id.startsWith('mix_'), f = mix ? L.families.find(x => x.id === id.slice(4)) : L.cat(id) && L.family(L.cat(id));
+    if (!f) return play();
+    const list = mix ? catsOf(f) : [L.cat(id)], name = mix ? f.name + ', tout mélangé' : list[0].name, last = Object.values(L.store.last());
+    const single = catsOf(f).length === 1;
+    app.innerHTML = '<div class="fam-' + f.id + '">' + crumbs([['Play', 'play'], ...(single ? [] : [[f.name, 'fam-' + f.id]]), [mix ? 'Tout mélangé' : name]]) + '<h1>' + name + '</h1><p>Choisis un niveau : la série démarre tout de suite.' + (mix ? '' : ' <a href="#cours-' + id + '">Lire le cours</a>') + '</p><div class="levels">' + LEVELS.map(([t, d], i) => {
+      const lv = i + 1, total = list.reduce((s, c) => s + L.bankSize(c, lv), 0), mine = last.filter(a => a.level === lv && list.some(c => c.id === a.cat)), ok = mine.filter(a => a.ok).length;
+      return '<button class="levelbox l' + lv + '" data-lv="' + lv + '"><i>Niveau ' + lv + '</i><b>' + t + '</b><span>' + d + '</span><small>' + mine.length + ' / ' + total + ' vues' + (mine.length ? ', ' + Math.round(ok / mine.length * 100) + ' % justes' : '') + '</small></button>'; }).join('') + '</div></div>';
+    $$('[data-lv]').forEach(b => b.onclick = () => { const lv = +b.dataset.lv; startTraining(draw(list.map(c => c.id), [lv], Math.min(15, list.reduce((s, c) => s + L.bankSize(c, lv), 0))), name + ', niveau ' + lv); });
+  }
+  const pick = { cats: ['num','series'], level: 0, n: 10 };
+  function train() {
+    const chip = (attr, v, label, on) => '<button class="chip" data-' + attr + '="' + v + '" aria-pressed="' + on + '">' + label + '</button>';
+    app.innerHTML = crumbs([['Play', 'play'], ['Entraînement libre']]) + '<h1>Entraînement libre</h1>' + L.families.map(f => '<div class="fam-' + f.id + '"><h3 class="famtitle">' + f.name + '</h3><div class="chips">' + catsOf(f).map(c => chip('c', c.id, c.name, pick.cats.includes(c.id))).join('') + '</div></div>').join('') +
+      '<div class="row" style="margin-bottom:14px"><button id="all">Tout sélectionner</button><button id="none">Tout effacer</button></div>' +
+      '<h3>Niveau</h3><div class="chips">' + [[0,'Mélangé'],[1,'1 : standard'],[2,'2 : difficile'],[3,'3 : expert']].map(([v, t]) => chip('l', v, t, pick.level === v)).join('') + '</div>' +
+      '<h3>Nombre de questions</h3><div class="chips">' + [[10,'10'],[20,'20'],[40,'40'],[0,'Sans limite']].map(([v, t]) => chip('n', v, t, pick.n === v)).join('') + '</div><button class="primary" id="start">Commencer</button>';
+    $$('[data-c]').forEach(b => b.onclick = () => { const c = b.dataset.c; pick.cats = pick.cats.includes(c) ? pick.cats.filter(x => x !== c) : [...pick.cats, c]; train(); });
+    $$('[data-l]').forEach(b => b.onclick = () => { pick.level = +b.dataset.l; train(); });
+    $$('[data-n]').forEach(b => b.onclick = () => { pick.n = +b.dataset.n; train(); });
+    $('#all').onclick = () => { pick.cats = L.categories.map(c => c.id); train(); };
+    $('#none').onclick = () => { pick.cats = []; train(); };
+    $('#start').disabled = !pick.cats.length;
+    $('#start').onclick = () => { const levels = pick.level ? [pick.level] : [1,2,3]; startTraining(draw(pick.cats, levels, pick.n || 20), 'Entraînement', pick.n ? null : { cats: pick.cats, levels }); };
+  }
+  function exam() {
+    app.innerHTML = crumbs([['Play', 'play'], ['Test blanc']]) + '<h1>Test blanc</h1><p>Toutes les questions sont de niveau 3. Les durées sont des approximations d’entraînement, pas des copies des tests officiels.</p><div class="grid">' + EXAMS.map(e => '<div class="card examcard"><h3>' + e.name + '</h3><p>' + e.desc + '</p><button class="primary" data-e="' + e.id + '">Choisir</button></div>').join('') + '</div>';
+    $$('[data-e]').forEach(b => b.onclick = () => startExam(EXAMS.find(e => e.id === b.dataset.e)));
+  }
+  function cours(id) {
+    if (id === 'panorama') return void (app.innerHTML = '<p><a href="#cours">Tous les cours</a></p><h1>Qui fait passer quoi</h1>' + L.panorama());
+    if (id === 'reflexes') return void (app.innerHTML = '<p><a href="#cours">Tous les cours</a></p><h1>À connaître par cœur</h1>' + L.reflexes());
+    const c = id && L.cat(id);
+    if (!c) {
+      app.innerHTML = '<h1>Cours</h1><div class="grid"><a class="card" href="#cours-panorama"><h3>Qui fait passer quoi</h3><p>Formats rapportés en conseil et en banque, avec sources.</p></a><a class="card" href="#cours-reflexes"><h3>À connaître par cœur</h3><p>Alphabet, carrés, premiers, fractions, temps.</p></a></div>' +
+        groups().map(g => '<h2>' + g + '</h2><div class="grid">' + L.categories.filter(x => x.group === g).map(x => '<a class="card tinted fam-' + L.family(x).id + '" href="#cours-' + x.id + '"><h3>' + x.name + '</h3><p>' + x.blurb + '</p></a>').join('') + '</div>').join('');
+      return;
+    }
+    const k = L.courses[id], ex = new Map();
+    [1,2,3].forEach(lv => { for (let n = 1; n <= L.bankSize(c, lv); n++) { const q = L.build(id, lv, n); const key = id === 'verbal' ? 'Niveau ' + lv : q.rule; if (!ex.has(key)) ex.set(key, q); } });
+    app.innerHTML = '<p><a href="#cours">Tous les cours</a></p><h1>' + c.name + '</h1><p>' + k.what + '</p><p class="mute">Où on le rencontre : ' + k.where + '</p><h2>Méthode</h2><ol>' + k.steps.map(s => '<li>' + s + '</li>').join('') + '</ol><h2>Pièges</h2><ul>' + k.traps.map(s => '<li>' + s + '</li>').join('') + '</ul>' +
+      '<div class="row"><button class="primary" id="drill">S’entraîner sur ce thème</button><a class="btn" href="#niveau-' + id + '">Choisir un niveau</a></div><h2>Typologies, avec un exemple résolu</h2>' +
+      [...ex].map(([name, q]) => '<details><summary>' + name + ' <span class="tag">niveau ' + q.level + '</span></summary><div class="card question" style="margin-top:10px"><p class="prompt">' + q.prompt + '</p>' + q.html + (q.kind === 'qcm' ? '<div class="choices">' + q.choices.map((ch, i) => '<span class="cell" style="width:auto;min-width:96px;height:auto;min-height:96px">' + (ch.startsWith('<svg') ? ch : '<b>' + ch + '</b>') + '</span>').join('') + '</div>' : '') + '<details><summary>Voir la solution</summary>' + explain(q, null, true) + '<p>Bonne réponse : ' + inline(shownAnswer(q)) + '</p></details></div></details>').join('');
+    $('#drill').onclick = () => startTraining(draw([id], [1,2,3], 10).sort((a, b) => a[1] - b[1]), c.name);
+  }
+
+  /* ---------- Routeur (état interne, avec reflet dans le hash) ---------- */
+  function render(route) {
+    const [head, ...rest] = route.split('-'), arg = rest.join('-');
+    if (head === 'session' && S) { if (S.mode === 'exam') { if (S.part < 0) nextPart(); } else showQuestion(); }
+    else {
+      stop(); $('#tip').hidden = true;
+      if (head === 'play') play(); else if (head === 'train') train(); else if (head === 'exam') exam(); else if (head === 'fam') famille(arg); else if (head === 'niveau') niveau(arg); else if (head === 'cours') cours(arg); else if (head === 'stats') L.stats(); else home();
+      window.scrollTo(0, 0);
+    }
+    const section = ['cours', 'stats'].includes(head) ? head : ['play','train','exam','fam','niveau','session'].includes(head) ? 'play' : '';
+    $$('#nav a').forEach(a => a.getAttribute('href') === '#' + section ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  }
+  let current = '';
+  function go(route) { current = route; try { history.replaceState(null, '', '#' + route); } catch (e) {} render(route); }
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); go(a.getAttribute('href').slice(1)); } });
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== current) go(h); });
+  window.addEventListener('DOMContentLoaded', () => go(location.hash.slice(1) === 'session' ? 'play' : location.hash.slice(1) || 'accueil'));
+})(window.LAB);
+
+</script>
+<script>
+/* Analytics : précision, vitesse, progression, comparaison. */
+(function (L) {
+  const { $, $$, app, esc, clock } = L;
+  const median = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m-1] + s[m]) / 2) : 0; };
+  /* Intervalle de Wilson à 95 % sur un taux de réussite. */
+  const wilson = (k, n) => { const z = 1.96, p = k / n, d = 1 + z*z/n, c = (p + z*z/(2*n)) / d, h = z * Math.sqrt(p*(1-p)/n + z*z/(4*n*n)) / d; return [Math.max(0, c - h), Math.min(1, c + h)]; };
+  const MIN = 8, GOAL = .7;
+  function group(list, keyf) {
+    const m = new Map();
+    list.forEach(a => { const k = keyf(a); if (!m.has(k)) m.set(k, []); m.get(k).push(a); });
+    return [...m].map(([key, x]) => { const ok = x.filter(a => a.ok).length; return { key, n: x.length, ok, acc: ok / x.length, ci: wilson(ok, x.length), t: median(x.map(a => a.t)), ratio: median(x.map(a => a.t / 1000 / a.target)) }; });
+  }
+  const verdict = g => g.n < MIN ? ['Échantillon faible', ''] : g.acc >= GOAL ? (g.ratio <= 1 ? ['Point fort', 'ok'] : ['Précis mais lent', '']) : (g.ratio <= 1 ? ['Rapide mais fragile', ''] : ['Priorité', 'ko']);
+  const pct = v => Math.round(v * 100) + ' %';
+  const bar = g => '<div class="acc" data-tip="' + g.ok + ' justes sur ' + g.n + '. Intervalle à 95 % : ' + pct(g.ci[0]) + ' à ' + pct(g.ci[1]) + '"><i style="width:' + g.acc*100 + '%"></i><u style="left:' + g.ci[0]*100 + '%;width:' + (g.ci[1]-g.ci[0])*100 + '%"></u></div>';
+
+  function scatter(gs) {
+    const W = 720, H = 340, X0 = 48, X1 = 700, Y0 = 300, Y1 = 16, max = Math.max(2, Math.ceil(Math.max(...gs.map(g => g.ratio)) * 2) / 2);
+    const x = v => X0 + v / max * (X1 - X0), y = v => Y0 - v * (Y0 - Y1);
+    let s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Réussite selon la vitesse, par famille">';
+    [0,.25,.5,.75,1].forEach(v => s += '<line class="grid-l" x1="' + X0 + '" x2="' + X1 + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text x="' + (X0-8) + '" y="' + (y(v)+4) + '" text-anchor="end">' + v*100 + '%</text>');
+    for (let v = 0; v <= max; v += .5) s += '<text x="' + x(v) + '" y="' + (Y0+18) + '" text-anchor="middle">' + L.fr(v) + '×</text>';
+    s += '<line x1="' + x(1) + '" x2="' + x(1) + '" y1="' + Y1 + '" y2="' + Y0 + '" stroke="currentColor" stroke-dasharray="4 4" opacity=".45"/><line x1="' + X0 + '" x2="' + X1 + '" y1="' + y(GOAL) + '" y2="' + y(GOAL) + '" stroke="currentColor" stroke-dasharray="4 4" opacity=".45"/>';
+    s += '<text x="' + (X0+6) + '" y="' + (Y1+10) + '">rapide et juste</text><text x="' + X1 + '" y="' + (Y1+10) + '" text-anchor="end">juste mais lent</text><text x="' + X1 + '" y="' + (Y0-8) + '" text-anchor="end">priorité</text><text x="' + ((X0+X1)/2) + '" y="' + (H-4) + '" text-anchor="middle">temps médian / temps cible</text>';
+    gs.forEach(g => { const name = L.cat(g.key).name, px = x(g.ratio), py = y(g.acc); s += '<g data-tip="' + name + ' : ' + pct(g.acc) + ' de réussite, ' + clock(g.t) + ' (médiane), ' + g.n + ' réponses"><circle cx="' + px + '" cy="' + py + '" r="14" fill="transparent"/><circle class="dot" cx="' + px + '" cy="' + py + '" r="6"/></g>'; if (gs.length <= 6) s += '<text x="' + (px + (px > 560 ? -10 : 10)) + '" y="' + (py+4) + '" text-anchor="' + (px > 560 ? 'end' : 'start') + '">' + name + '</text>'; });
+    return s + '</svg>';
+  }
+  function trend(ss) {
+    const W = 720, H = 220, X0 = 48, X1 = 700, Y0 = 188, Y1 = 14;
+    const x = i => ss.length === 1 ? (X0+X1)/2 : X0 + 8 + i / (ss.length-1) * (X1-X0-16), y = v => Y0 - v * (Y0-Y1);
+    let s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Réussite par session">';
+    [0,.5,1].forEach(v => s += '<line class="grid-l" x1="' + X0 + '" x2="' + X1 + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text x="' + (X0-8) + '" y="' + (y(v)+4) + '" text-anchor="end">' + v*100 + '%</text>');
+    s += '<polyline class="ln" points="' + ss.map((q, i) => x(i) + ',' + y(q.ok/q.total)).join(' ') + '"/>';
+    ss.forEach((q, i) => s += '<g data-tip="' + esc(q.label) + ', ' + new Date(q.date).toLocaleDateString('fr-FR') + ' : ' + q.ok + ' / ' + q.total + '"><circle cx="' + x(i) + '" cy="' + y(q.ok/q.total) + '" r="13" fill="transparent"/><circle class="dot" cx="' + x(i) + '" cy="' + y(q.ok/q.total) + '" r="5"/></g>');
+    return s + '<text x="' + ((X0+X1)/2) + '" y="' + (H-6) + '" text-anchor="middle">20 dernières sessions, de la plus ancienne à la plus récente</text></svg>';
+  }
+  document.addEventListener('pointermove', e => {
+    const t = e.target.closest && e.target.closest('[data-tip]'), tip = $('#tip');
+    if (!t) { tip.hidden = true; return; }
+    tip.textContent = t.dataset.tip; tip.hidden = false;
+    tip.style.left = Math.max(6, Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 6)) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+  });
+
+  let friend = null;
+  L.stats = function () {
+    const D = L.store.data, A = D.attempts.filter(a => L.cat(a.cat));
+    let html = '<h1>Analytics</h1>';
+    if (!L.store.persisted) html += '<p class="tag ko">Ce navigateur bloque le stockage : la progression sera perdue à la fermeture.</p>';
+    if (!A.length) html += '<div class="card"><p>Aucune donnée pour l’instant. Réponds à quelques questions et les résultats apparaîtront ici.</p><a class="btn primary" href="#train">Commencer un entraînement</a></div>';
+    else {
+      const all = group(A, () => 1)[0], good = A.filter(a => a.ok), bad = A.filter(a => !a.ok);
+      const cats = group(A, a => a.cat).sort((a, b) => a.acc - b.acc);
+      const rules = group(A, a => a.cat + '|' + a.rule).filter(g => g.n >= 2 && g.acc < 1).sort((a, b) => a.acc - b.acc || b.n - a.n).slice(0, 8);
+      const last = L.store.last(), missed = Object.values(last).filter(a => !a.ok && L.cat(a.cat));
+      const slow = A.slice().sort((a, b) => b.t / b.target - a.t / a.target).slice(0, 5);
+      const kpi = (v, t) => '<div class="card kpi"><b>' + v + '</b><span class="mute small">' + t + '</span></div>';
+      html += '<div class="kpis">' + kpi(A.length, 'réponses') + kpi(pct(all.acc), 'de réussite') + kpi(clock(all.t), 'temps médian par question') + kpi((good.length ? clock(median(good.map(a => a.t))) : '–') + ' / ' + (bad.length ? clock(median(bad.map(a => a.t))) : '–'), 'médiane juste / faux') + '</div>' +
+        '<h2>Par famille</h2><p class="small mute">Seuil retenu : ' + pct(GOAL) + ' de réussite dans le temps cible. Un verdict exige au moins ' + MIN + ' réponses. Le trait noir est l’intervalle de confiance à 95 % : s’il est large, on ne peut pas encore conclure.</p>' +
+        '<div class="card scroll"><table><thead><tr><th>Famille</th><th style="text-align:left">Réussite</th><th>%</th><th>n</th><th>Temps médian</th><th>vs cible</th><th>Verdict</th></tr></thead><tbody>' + cats.map(g => { const v = verdict(g); return '<tr><td><a href="#cours-' + g.key + '">' + L.cat(g.key).name + '</a></td><td>' + bar(g) + '</td><td>' + pct(g.acc) + '</td><td>' + g.n + '</td><td>' + clock(g.t) + '</td><td>' + L.fr(g.ratio) + '×</td><td><span class="tag ' + v[1] + '">' + v[0] + '</span></td></tr>'; }).join('') + '</tbody></table></div>' +
+        '<h2>Vitesse contre précision</h2><div class="card">' + scatter(cats) + '<p class="small mute">Survole un point pour voir la famille.</p></div>';
+      if (D.sessions.length) html += '<h2>Progression</h2><div class="card">' + trend(D.sessions.slice(-20)) + '<p class="small mute">La difficulté varie d’une session à l’autre : compare des formats identiques.</p></div>';
+      if (rules.length) html += '<h2>Règles les plus ratées</h2><div class="card scroll"><table><thead><tr><th>Règle</th><th>Réussite</th><th>Temps médian</th><th></th></tr></thead><tbody>' + rules.map(g => { const [c, r] = g.key.split('|'); return '<tr><td>' + esc(r) + ' <span class="small mute">' + L.cat(c).name + '</span></td><td>' + g.ok + ' / ' + g.n + '</td><td>' + clock(g.t) + '</td><td><a href="#cours-' + c + '">Cours</a></td></tr>'; }).join('') + '</tbody></table></div>';
+      html += '<h2>Questions les plus lentes</h2><div class="card scroll"><table><thead><tr><th>Question</th><th>Temps</th><th>Cible</th><th>Résultat</th></tr></thead><tbody>' + slow.map(a => '<tr><td>' + L.cat(a.cat).name + ' : ' + esc(a.rule) + '</td><td>' + clock(a.t) + '</td><td>' + clock(a.target * 1000) + '</td><td>' + (a.ok ? 'juste' : 'faux') + '</td></tr>').join('') + '</tbody></table></div>';
+      const ex = D.sessions.filter(s => s.mode === 'exam').reverse();
+      if (ex.length) html += '<h2>Tests blancs</h2><div class="card scroll"><table><thead><tr><th>Format</th><th>Date</th><th>Score</th><th>Durée</th></tr></thead><tbody>' + ex.map(s => '<tr><td>' + esc(s.label) + '</td><td>' + new Date(s.date).toLocaleDateString('fr-FR') + '</td><td>' + s.ok + ' / ' + s.total + '</td><td>' + clock(s.dur) + '</td></tr>').join('') + '</tbody></table></div>';
+      if (missed.length) html += '<div class="row" style="margin-top:20px"><button class="primary" id="redo">Rejouer mes erreurs (' + missed.length + ')</button></div>';
+      L._missed = missed;
+    }
+    if (friend) {
+      const mine = new Map(group(A, a => a.cat).map(g => [g.key, g])), his = new Map(group(friend.attempts.filter(a => L.cat(a.cat)), a => a.cat).map(g => [g.key, g]));
+      const cell = g => g ? pct(g.acc) + ', ' + clock(g.t) + ' <span class="mute small">(n=' + g.n + ')</span>' : '–';
+      html += '<h2>Comparaison avec ' + esc(friend.name || 'ton ami') + '</h2><div class="card scroll"><table><thead><tr><th>Famille</th><th>Moi</th><th>' + esc(friend.name || 'Ami') + '</th></tr></thead><tbody>' + L.categories.filter(c => mine.has(c.id) || his.has(c.id)).map(c => '<tr><td>' + c.name + '</td><td>' + cell(mine.get(c.id)) + '</td><td>' + cell(his.get(c.id)) + '</td></tr>').join('') + '</tbody></table></div>';
+    }
+    html += '<h2>Mes données</h2><div class="card"><p>La progression reste dans ce navigateur. Pour la sauvegarder, changer d’appareil ou te comparer avec un ami, échange le texte exporté.</p>' +
+      '<p><label>Ton prénom (inclus dans l’export) <input id="name" value="' + esc(D.name) + '" style="font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></label></p>' +
+      '<textarea id="io" aria-label="Zone d’export et d’import" placeholder="Colle ici un export, ou clique sur Exporter."></textarea><div class="row" style="margin-top:10px"><button id="exp">Exporter et copier</button><button id="imp">Fusionner avec mes données</button><button id="cmp">Comparer sans fusionner</button><label class="btn">Charger un fichier<input type="file" id="file" accept=".json,.txt" hidden></label><button id="reset" class="danger">Tout effacer</button></div><p id="msg" class="small" aria-live="polite"></p></div>';
+    app.innerHTML = html;
+    const msg = t => $('#msg').textContent = t;
+    $('#name').onchange = e => { D.name = e.target.value.trim(); L.store.save(); };
+    $('#exp').onclick = () => { const io = $('#io'); io.value = JSON.stringify(L.store.data); io.select(); const fail = () => msg('Copie le texte sélectionné (Ctrl ou Cmd + C).'); try { navigator.clipboard.writeText(io.value).then(() => msg('Exporté et copié.'), fail); } catch (e) { fail(); } };
+    const read = () => { try { return L.store.parse($('#io').value); } catch (e) { msg('Texte illisible : colle un export complet, du premier { au dernier }.'); return null; } };
+    $('#imp').onclick = () => { const d = read(); if (d) { L.store.merge(d); L.stats(); } };
+    $('#cmp').onclick = () => { const d = read(); if (d) { friend = d; L.stats(); } };
+    $('#file').onchange = e => { const f = e.target.files[0]; if (f) f.text().then(t => { $('#io').value = t; msg('Fichier chargé : choisis Fusionner ou Comparer.'); }); };
+    $('#reset').onclick = e => { if (e.target.dataset.sure) { L.store.reset(); friend = null; L.stats(); } else { e.target.dataset.sure = 1; e.target.textContent = 'Confirmer l’effacement'; } };
+    if ($('#redo')) $('#redo').onclick = () => L.startTraining(L._missed.slice(-40).map(a => { const [c, l, n] = a.id.split(':'); return [c, +l, +n]; }).filter(([c, l, n]) => n <= L.bankSize(L.cat(c), l)), 'Mes erreurs');
+  };
+})(window.LAB);
+
+</script>
+</body>
+</html>
